@@ -70,24 +70,39 @@ C2 = HEAD + f'''<style>
 <div class="a page">2 / 3</div>'''
 
 C3 = HEAD + f'''<style>
-.kick{{left:0;right:0;top:96px;text-align:center;font-size:40px;font-weight:800;letter-spacing:-.03em;color:#FFE2C4}}
-.t1{{left:0;right:0;top:160px;text-align:center;font-size:96px}}
-.card{{left:70px;top:400px;width:940px;height:640px;border-radius:40px;background:var(--cream);color:#2B140A;padding:56px 60px;
-  font-size:38px;font-weight:600;line-height:1.55;letter-spacing:-.035em;text-align:center}}
-.card p{{margin-bottom:26px}}
+.kick{{left:0;right:0;top:78px;text-align:center;font-size:38px;font-weight:800;letter-spacing:-.03em;color:#FFE2C4}}
+.t1{{left:0;right:0;top:134px;text-align:center;font-size:84px}}
+.card{{left:70px;top:340px;width:940px;height:740px;border-radius:40px;background:var(--cream);color:#2B140A;padding:52px 54px 0;
+  font-size:34px;font-weight:600;line-height:1.52;letter-spacing:-.035em;text-align:center}}
+.card p{{margin-bottom:20px}}
 .card b{{font-weight:900;color:var(--deep)}}
-.card .zero{{display:inline-block;margin-top:6px;padding:6px 26px 10px;border-radius:16px;background:var(--yel);color:var(--ink);font-family:'Black Han Sans';font-size:58px;font-weight:400;line-height:1.15}}
-.cta{{left:0;right:0;top:1100px;display:flex;justify-content:center;align-items:center;gap:22px}}
+.stats{{display:flex;gap:14px;margin:4px 0 24px}}
+.stat{{flex:1;height:118px;border-radius:22px;background:#FFE7CF;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}}
+.stat .k{{font-size:25px;font-weight:700;color:#7A4A2A;line-height:1.2}}
+.stat .v{{font-family:'Black Han Sans';font-size:44px;line-height:1.05;color:var(--ink)}}
+.stat.hot{{background:var(--deep)}}
+.stat.hot .k{{color:#FFE2C4}} .stat.hot .v{{color:#fff}}
+.zero{{display:inline-block;margin:2px 0 14px;padding:8px 28px 12px;border-radius:16px;background:var(--yel);color:var(--ink);font-family:'Black Han Sans';font-size:52px;font-weight:400;line-height:1.15}}
+.zero em{{font-style:normal;color:#C2410A}}
+.data{{font-size:27px;font-weight:700;color:#7A4A2A}}
+.cta{{left:0;right:0;top:1140px;display:flex;justify-content:center;align-items:center;gap:22px}}
 .cta .p{{padding:16px 30px;border-radius:18px;background:var(--yel);color:var(--ink);font-family:'Black Han Sans';font-size:40px;white-space:nowrap}}
 .cta .n{{font-family:'Black Han Sans';font-size:76px;line-height:1;text-shadow:0 6px 0 #8A2F04;white-space:nowrap}}
 </style>
-<img class="a" src="{LOGO_W}" style="left:56px;top:40px;width:120px">
+<img class="a" src="{LOGO_W}" style="left:56px;top:36px;width:112px">
 <div class="a kick">왜 이런 조건이냐고요?</div>
 <div class="a t1 bh sh">하복당을 만든 회사가<br>직접 말씀드립니다</div>
 <div class="a card">
- <p>하복당 본사 <b>에프앤케이솔루션</b>은<br>프랜차이즈 전문 솔루션 회사입니다.</p>
- <p><b>하복당은 저희가 직접 만든 브랜드</b>입니다.<br>그런데 너무 바빠져서<br>매장 관리가 힘들어졌습니다.</p>
- <p>그래서 찾습니다.<br><span class="zero">0원으로 매장을 운영해 볼 관리자</span></p>
+ <p>하복당 본사 <b>에프앤케이솔루션</b>은<br>프랜차이즈 전문 솔루션 회사입니다.<br>
+ <b>하복당은 저희가 직접 만든 컷팅과일 배달전문점</b>으로,<br>이미 <b>20호점</b>까지 있는 브랜드입니다.</p>
+ <div class="stats">
+  <div class="stat"><span class="k">운영 인원</span><span class="v">알바 5인</span></div>
+  <div class="stat"><span class="k">영업</span><span class="v">한 달 내내</span></div>
+  <div class="stat hot"><span class="k">월 순수익</span><span class="v">약 550만원</span></div>
+ </div>
+ <p>그런데 너무 바빠져서 매장 관리가 힘들어졌습니다.<br>그래서 찾습니다.</p>
+ <span class="zero">0원으로 운영해 볼 관리자, <em>딱 1분</em></span>
+ <div class="data">정확한 매출 데이터는 면접 때 공개합니다</div>
 </div>
 <div class="a cta"><span class="p">지원 문의</span><span class="n">{PHONE}</span></div>
 <div class="a page">3 / 3</div>'''
