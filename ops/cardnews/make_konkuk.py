@@ -96,7 +96,7 @@ C3 = HEAD + f'''<style>
  <p>하복당 본사 <b>에프앤케이솔루션</b>은<br>프랜차이즈 전문 솔루션 회사입니다.<br>
  <b>하복당은 저희가 직접 만든 컷팅과일 배달전문점</b>으로,<br>이미 <b>20호점</b>까지 있는 브랜드입니다.</p>
  <div class="stats">
-  <div class="stat"><span class="k">운영 인원</span><span class="v">알바 5인</span></div>
+  <div class="stat"><span class="k">현재 운영 인원</span><span class="v">알바 5인</span></div>
   <div class="stat"><span class="k">영업</span><span class="v">한 달 내내</span></div>
   <div class="stat hot"><span class="k">월 순수익</span><span class="v">약 550만원</span></div>
  </div>
