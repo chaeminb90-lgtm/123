@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하복당 스틸라이프</title>
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/playfair-display/400-italic.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/playfair-display/500-italic.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/playfair-display/600-italic.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/gowun-batang/400.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/gowun-batang/700.css">
+<style>
+@font-face{font-family:'Pretendard';src:url('file:///home/user/123/ads_meta/fonts/PretendardVariable.ttf') format('truetype');font-weight:100 950;}
+:root{
+  --o:#FD5D01; --o-deep:#E04E00; --o-light:#FF7A2B; --cream:#FFF4E6; --brown:#3A1705; --yellow:#FFD24A;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1600px;height:4000px;overflow:hidden;background:var(--o)}
+.poster{position:relative;width:1600px;height:4000px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 760px 620px at 800px 1080px, rgba(255,150,80,.55) 0%, rgba(255,130,60,.25) 45%, rgba(255,122,43,0) 75%),
+    radial-gradient(ellipse 1200px 1500px at 800px 1200px, #FD5D01 0%, #F25700 55%, #D64900 85%, #C24200 100%);
+}
+/* floor (seamless sweep) */
+.floor{position:absolute;left:0;top:1880px;width:1600px;height:2120px;
+  background:
+    radial-gradient(ellipse 900px 300px at 800px 330px, rgba(255,140,70,.35) 0%, rgba(255,140,70,0) 70%),
+    linear-gradient(180deg, rgba(240,86,0,0) 0px, #EF5500 260px, #E65000 900px, #D84A00 1700px, #CC4500 2120px);
+}
+.abs{position:absolute}
+/* pedestal pieces */
+.ped-side{position:absolute}
+.ped-top{position:absolute;border-radius:50%}
+.prod{position:absolute;display:block}
+.prod img{display:block;width:100%;height:auto}
+.shadow{position:absolute;border-radius:50%}
+
+.logo{position:absolute;left:50%;top:110px;width:210px;transform:translateX(-50%)}
+.title{position:absolute;left:0;right:0;top:340px;text-align:center;font-family:'Playfair Display';font-style:italic;font-weight:500;font-size:132px;line-height:1;color:var(--cream);letter-spacing:.03em}
+.title .amp{color:var(--yellow);font-weight:400}
+
+.mural{position:absolute;left:50%;top:560px;width:1300px;transform:translateX(-50%);opacity:.12}
+
+.grade{position:absolute;left:0;top:0;width:1600px;height:2600px;z-index:60;pointer-events:none;mix-blend-mode:multiply;
+  background:radial-gradient(ellipse 1000px 1250px at 760px 1400px, rgba(255,255,255,0) 55%, rgba(200,120,80,.32) 100%);
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,transparent 600px,#000 900px,#000 2100px,transparent 2450px);mask-image:linear-gradient(180deg,transparent 0,transparent 600px,#000 900px,#000 2100px,transparent 2450px)}
+.headline{position:absolute;left:0;right:0;top:2450px;text-align:center;font-family:'Gowun Batang';font-weight:700;font-size:220px;line-height:1.1;color:#fff;letter-spacing:-.01em}
+.sub{position:absolute;left:0;right:0;top:2806px;text-align:center;font-family:'Pretendard';font-weight:600;font-size:60px;letter-spacing:.32em;color:var(--cream);padding-left:.32em}
+.rule{position:absolute;left:50%;height:2px;background:rgba(255,244,230,.55);transform:translateX(-50%)}
+.menu{position:absolute;left:0;right:0;top:3000px;text-align:center;font-family:'Gowun Batang';font-weight:400;font-size:50px;line-height:1.7;color:rgba(255,244,230,.95)}
+
+.footer{position:absolute;left:0;right:0;top:3495px;text-align:center}
+.f-row{display:flex;align-items:center;justify-content:center;gap:26px;font-family:'Pretendard';font-weight:700;font-size:62px;color:#fff;letter-spacing:.02em}
+.f-icon{width:96px;height:96px;border-radius:50%;background:var(--cream);display:flex;align-items:center;justify-content:center}
+.field{margin:50px auto 0;width:700px;height:140px;border-radius:70px;background:var(--cream);box-shadow:inset 0 6px 14px rgba(58,23,5,.12), 0 18px 40px rgba(90,30,0,.25)}
+</style>
+</head>
+<body>
+<div class="poster" id="poster">
+  <div class="floor"></div>
+  <img class="mural" src="img/mark_w.png" alt="">
+
+  <img class="logo" src="file:///home/user/123/ops/poster_menu/assets/logo_w_4x.png" alt="">
+  <div class="title">FRUIT <span class="amp">&amp;</span> DESSERT</div>
+
+  <div id="set"></div>
+
+  <div class="grade"></div>
+  <div class="headline">오늘도 과일은?</div>
+  <div class="rule" style="top:2762px;width:120px;background:var(--yellow);height:3px"></div>
+  <div class="sub">생과일 디저트 전문점</div>
+  <div class="menu">과일화채 · 양쯔깐누 · 수제 모찌 · 과일 산도<br>9구 커팅과일 · 컵과일 · 군고구마</div>
+
+  <div class="rule" style="top:3400px;width:1440px;background:rgba(255,244,230,.28)"></div>
+  <div class="footer">
+    <div class="f-row">
+      <div class="f-icon">
+        <svg width="54" height="54" viewBox="0 0 24 24" fill="#FD5D01" xmlns="http://www.w3.org/2000/svg"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>
+      </div>
+      <span>단체주문 · 포장 문의</span>
+    </div>
+    <div class="field"></div>
+  </div>
+</div>
+<script>
+const set=document.getElementById('set');
+function el(cls,css){const d=document.createElement('div');d.className=cls;Object.assign(d.style,css);set.appendChild(d);return d}
+/* cylinder pedestal: cx, cy (top ellipse centre), rx, ry, h (side height), z */
+function pedestal(p){
+  const {cx,cy,rx,ry,h,z}=p;
+  // floor / surface shadow below
+  if(p.floorShadow){
+    el('shadow',{left:(cx-rx*1.08)+'px',top:(cy+h+ry*0.2)+'px',width:(rx*2.16)+'px',height:(ry*1.9)+'px',zIndex:z-1,
+      background:'radial-gradient(ellipse at 52% 40%, rgba(70,20,0,.55) 0%, rgba(90,28,0,.28) 45%, rgba(120,40,0,0) 72%)'});
+  }
+  el('ped-side',{left:(cx-rx)+'px',top:cy+'px',width:(rx*2)+'px',height:(h+ry)+'px',zIndex:z,
+    borderBottomLeftRadius:rx+'px '+ry+'px',borderBottomRightRadius:rx+'px '+ry+'px',
+    background:'linear-gradient(90deg,#D9B994 0%,#F1DDC3 10%,#FBEBD6 30%,#F6E2C9 55%,#E9CFAF 80%,#CFAD86 100%)'});
+  // soft shade at the bottom of the side (bounce from orange floor)
+  el('ped-side',{left:(cx-rx)+'px',top:cy+'px',width:(rx*2)+'px',height:(h+ry)+'px',zIndex:z,
+    borderBottomLeftRadius:rx+'px '+ry+'px',borderBottomRightRadius:rx+'px '+ry+'px',
+    background:'linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,0) 45%,rgba(230,110,40,.20) 100%)'});
+  el('ped-top',{left:(cx-rx)+'px',top:(cy-ry)+'px',width:(rx*2)+'px',height:(ry*2)+'px',zIndex:z,
+    background:'radial-gradient(ellipse at 42% 38%, #FFFDF8 0%, #FFF5E8 45%, #F8E6CE 85%, #F1DCC0 100%)',
+    boxShadow:'inset 0 -3px 0 rgba(255,255,255,.7), inset 0 2px 6px rgba(150,90,40,.10)'});
+}
+/* product: src, cx, base (y of bottom), w, ar(h/w), z, sh: contact-shadow width factor */
+function prod(p){
+  const h=p.w*p.ar, left=p.cx-p.w/2, top=p.base-h;
+  const sw=p.w*(p.sw||0.98), shh=sw*(p.sr||0.17), sy=p.base-(p.sk||0.05)*h;
+  // broad soft shadow (key light from upper-left -> falls to the right)
+  el('shadow',{left:(p.cx-sw/2+sw*0.07)+'px',top:(sy-shh*0.55)+'px',width:(sw*1.08)+'px',height:(shh*1.1)+'px',zIndex:p.z-1,
+    background:'radial-gradient(ellipse at 50% 50%, rgba(58,23,5,.50) 0%, rgba(58,23,5,.28) 40%, rgba(58,23,5,0) 70%)'});
+  // tight contact occlusion right at the base
+  el('shadow',{left:(p.cx-sw*0.44)+'px',top:(sy-shh*0.12)+'px',width:(sw*0.92)+'px',height:(shh*0.42)+'px',zIndex:p.z-1,
+    background:'radial-gradient(ellipse at 50% 50%, rgba(40,14,2,.70) 0%, rgba(40,14,2,.32) 48%, rgba(40,14,2,0) 72%)'});
+  const d=el('prod',{left:left+'px',top:top+'px',width:p.w+'px',zIndex:p.z});
+  const im=document.createElement('img');im.src='img/'+p.src+'.png';
+  im.style.filter='drop-shadow(10px 14px 16px rgba(58,23,5,.30))';
+  d.appendChild(im);
+}
+const AR={hwachae:1400/1294,yangzhi:1400/928,mochi:1400/1394,sando:1133/1400,cut9:1073/1400,cupfruit:1283/1400,goguma:1043/1400};
+
+// upper (back) tier and lower (front) pedestal
+pedestal({cx:800,cy:1290,rx:560,ry:150,h:560,z:10});
+pedestal({cx:800,cy:1890,rx:900,ry:250,h:150,z:30,floorShadow:true});
+
+// back row on upper tier
+prod({src:'yangzhi', cx:810, base:1305, w:365, ar:AR.yangzhi, z:20, sk:.04});
+prod({src:'cupfruit',cx:480, base:1370, w:615, ar:AR.cupfruit,z:22, sk:.06});
+prod({src:'hwachae', cx:1150,base:1375, w:495, ar:AR.hwachae, z:22, sk:.06});
+// middle row
+prod({src:'cut9',    cx:405, base:1765, w:700, ar:AR.cut9,    z:40, sk:.035, sr:.18});
+prod({src:'mochi',   cx:1215,base:1765, w:660, ar:AR.mochi,   z:40, sk:.02, sr:.16});
+// front row
+prod({src:'sando',   cx:640, base:2070, w:520, ar:AR.sando,   z:50, sk:.015, sr:.15});
+prod({src:'goguma',  cx:1090,base:2085, w:550, ar:AR.goguma,  z:52, sk:.05, sr:.16});
+</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하복당 프루트 버스트</title>
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/bhs/400.css">
+<style>
+@font-face { font-family: 'Pretendard'; src: url('file:///home/user/123/ads_meta/fonts/PretendardVariable.ttf') format('truetype'); font-weight: 100 950; }
+:root {
+  --or: #FD5D01; --or-d: #E04E00; --or-l: #FF7A2B; --cream: #FFF4E6; --brown: #3A1705; --yel: #FFD24A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 1600px; height: 4000px; overflow: hidden; background: var(--or); }
+#poster { position: relative; width: 1600px; height: 4000px; overflow: hidden; background: var(--or); font-family: 'Pretendard', sans-serif; }
+
+/* ---------- background burst ---------- */
+#rays, #star { position: absolute; left: 0; top: 0; }
+.slice { position: absolute; filter: drop-shadow(18px 30px 16px rgba(58,23,5,.32)); }
+.glow { position: absolute; left: -400px; top: 1000px; width: 2400px; height: 2400px;
+  background: radial-gradient(circle at 50% 50%, rgba(255,214,120,.85) 0, rgba(255,178,90,.55) 18%, rgba(255,122,43,.22) 34%, rgba(255,122,43,0) 50%); }
+.vignette { position: absolute; inset: 0;
+  background: radial-gradient(ellipse 1300px 2300px at 50% 55%, rgba(224,78,0,0) 55%, rgba(200,60,0,.55) 100%); }
+.ring { position: absolute; border-radius: 50%; }
+.ring.r1 { left: 800px; top: 2230px; width: 1360px; height: 1360px; margin: -680px 0 0 -680px; border: 7px solid rgba(255,244,230,.85); }
+.ring.r2 { left: 800px; top: 2230px; width: 1520px; height: 1520px; margin: -760px 0 0 -760px; border: 5px dashed rgba(255,244,230,.45); }
+
+/* flying fruit pieces */
+.dot { position: absolute; border-radius: 50%; }
+.dot.red { background: #E8323C; }
+.dot.green { background: #8CC63F; }
+.dot.yel { background: var(--yel); }
+.dot.cream { background: var(--cream); }
+.dot.brown { background: var(--brown); }
+.dot.ringy { background: transparent; border: 10px solid var(--yel); }
+.dot.ringc { background: transparent; border: 9px solid var(--cream); }
+.dot.sh { box-shadow: 8px 12px 0 rgba(58,23,5,.22); }
+
+/* ---------- header ---------- */
+.logo { position: absolute; left: 50%; top: 96px; width: 330px; transform: translateX(-50%); }
+.eyebrow { position: absolute; left: 0; right: 0; top: 392px; text-align: center; font-weight: 900; font-size: 64px; letter-spacing: .16em; color: var(--cream); line-height: 1; padding-left: .16em; }
+.eyebrow i { display: inline-block; width: 18px; height: 18px; border-radius: 50%; background: var(--yel); vertical-align: middle; margin: 0 36px; position: relative; top: -6px; }
+.head { position: absolute; left: 0; right: 0; top: 500px; text-align: center; font-family: 'Black Han Sans', sans-serif; color: #fff; line-height: .96; transform: rotate(-4deg); transform-origin: 50% 50%; }
+.head .l1 { display: block; font-size: 250px; letter-spacing: .02em; }
+.head .l2 { display: block; font-size: 380px; letter-spacing: -.01em; margin-top: 4px; }
+.head span { text-shadow: 3px 3px 0 var(--brown), 6px 6px 0 var(--brown), 9px 9px 0 var(--brown), 12px 12px 0 var(--brown), 15px 15px 0 var(--brown), 18px 18px 0 var(--brown), 20px 22px 0 var(--brown); }
+.tag { position: absolute; left: 50%; top: 1218px; transform: translateX(-50%) rotate(-4deg); background: var(--yel); color: var(--brown); font-weight: 850; font-size: 62px; line-height: 1; padding: 26px 56px 28px; border-radius: 80px; white-space: nowrap; box-shadow: 10px 10px 0 var(--brown); letter-spacing: -.01em; }
+
+/* ---------- products ---------- */
+.p { position: absolute; }
+.p img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(18px 32px 26px rgba(58,23,5,.48)) drop-shadow(5px 10px 7px rgba(58,23,5,.3)); }
+.p .cs { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(58,23,5,.7) 0, rgba(58,23,5,.38) 40%, rgba(58,23,5,0) 70%); }
+
+/* ---------- bottom ---------- */
+.band { position: absolute; left: -100px; top: 3250px; width: 1800px; height: 1200px; background: var(--brown); border-radius: 50% 50% 0 0 / 160px 160px 0 0; }
+.menu { position: absolute; left: 80px; right: 80px; top: 3370px; text-align: center; color: var(--cream); font-weight: 650; font-size: 48px; line-height: 1.55; letter-spacing: -.005em; }
+.menu b { color: var(--yel); font-weight: 900; padding: 0 .28em; }
+.rule { position: absolute; left: 50%; top: 3560px; width: 1100px; margin-left: -550px; height: 0; border-top: 3px solid rgba(255,244,230,.25); }
+.contact { position: absolute; left: 0; right: 0; top: 3620px; display: flex; align-items: center; justify-content: center; gap: 28px; color: #fff; font-weight: 850; font-size: 62px; line-height: 1; }
+.contact .ic { width: 86px; height: 86px; border-radius: 50%; background: var(--or); display: flex; align-items: center; justify-content: center; }
+.field { position: absolute; left: 50%; top: 3750px; width: 720px; height: 140px; margin-left: -360px; background: var(--cream); border-radius: 36px; box-shadow: inset 0 4px 0 rgba(58,23,5,.08); }
+</style>
+</head>
+<body>
+<div id="poster">
+  <svg id="rays" width="1600" height="4000" viewBox="0 0 1600 4000"></svg>
+  <div class="glow"></div>
+  <div class="vignette"></div>
+  <svg id="star" width="1600" height="4000" viewBox="0 0 1600 4000"></svg>
+
+  <!-- flying fruit pieces -->
+  <div class="dot red sh" style="left:1462px;top:1220px;width:62px;height:62px"></div>
+  <div class="dot yel" style="left:1500px;top:1350px;width:30px;height:30px"></div>
+  <div class="dot green sh" style="left:120px;top:1290px;width:46px;height:46px"></div>
+  <div class="dot ringc" style="left:236px;top:1392px;width:54px;height:54px"></div>
+  <div class="dot cream" style="left:1530px;top:2190px;width:26px;height:26px"></div>
+  <div class="dot red sh" style="left:40px;top:2840px;width:58px;height:58px"></div>
+  <div class="dot ringy" style="left:1480px;top:3050px;width:70px;height:70px"></div>
+  <div class="dot green" style="left:1420px;top:3150px;width:28px;height:28px"></div>
+  <div class="dot yel sh" style="left:760px;top:3160px;width:40px;height:40px"></div>
+  <img class="slice" src="img/orange.png" style="left:30px;top:1440px;width:230px;transform:rotate(-24deg)">
+  <img class="slice" src="img/kiwi.png" style="left:1418px;top:2096px;width:170px;transform:rotate(28deg)">
+  <img class="slice" src="img/kiwi.png" style="left:1268px;top:1262px;width:124px;transform:rotate(-30deg)">
+  <img class="slice" src="img/orange.png" style="left:70px;top:3060px;width:130px;transform:rotate(18deg)">
+
+  <!-- header -->
+  <img class="logo" src="file:///home/user/123/ops/poster_menu/assets/logo_w_4x.png" alt="">
+  <div class="eyebrow"><i></i>FRUIT &amp; DESSERT<i></i></div>
+  <div class="head"><span class="l1">오늘도</span><span class="l2">과일은?</span></div>
+  <div class="tag">생과일 디저트 전문점</div>
+
+  <!-- product burst -->
+  <div id="cluster"></div>
+
+  <!-- bottom -->
+  <div class="band"></div>
+  <div class="menu">과일화채<b>·</b>양쯔깐누<b>·</b>수제 모찌<b>·</b>과일 산도<br>9구 커팅과일<b>·</b>컵과일<b>·</b>군고구마</div>
+  <div class="rule"></div>
+  <div class="contact">
+    <div class="ic"><svg width="50" height="50" viewBox="0 0 24 24"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></div>
+    <span>단체주문 · 포장 문의</span>
+  </div>
+  <div class="field"></div>
+</div>
+
+<script>
+// sunburst rays (SVG, anti-aliased)
+(function(){
+  const svg = document.getElementById('rays');
+  const cx = 800, cy = 2230, R = 4200, N = 36;
+  let s = '<rect width="1600" height="4000" fill="#FD5D01"/>';
+  for (let i = 0; i < N; i += 2) {
+    const a0 = (i / N) * Math.PI * 2 - Math.PI / 2, a1 = ((i + 1) / N) * Math.PI * 2 - Math.PI / 2;
+    s += `<polygon points="${cx},${cy} ${cx + R*Math.cos(a0)},${cy + R*Math.sin(a0)} ${cx + R*Math.cos(a1)},${cy + R*Math.sin(a1)}" fill="#FF7424"/>`;
+  }
+  svg.innerHTML = s;
+  // starburst flash behind the hero
+  const st = document.getElementById('star');
+  const sx = 800, sy = 2290, M = 44;
+  let pts = [];
+  for (let i = 0; i < M * 2; i++) {
+    const a = (i / (M * 2)) * Math.PI * 2 - Math.PI / 2 + 0.03;
+    const r = i % 2 === 0 ? 850 : 735;
+    pts.push((sx + r * Math.cos(a)).toFixed(1) + ',' + (sy + r * Math.sin(a)).toFixed(1));
+  }
+  let t = `<polygon points="${pts.join(' ')}" fill="#FFD24A"/>`;
+  t += `<circle cx="${sx}" cy="${sy}" r="905" fill="none" stroke="#FFF4E6" stroke-width="6" stroke-dasharray="2 22" stroke-linecap="round" opacity=".9"/>`;
+  st.innerHTML = t;
+})();
+
+// products: name, box size, visible centre (x,y), rotation, z, contact-shadow tweak
+(function(){
+  const A = 'file:///home/user/123/ops/poster_menu/assets/c_';
+  // alpha bboxes in 2160 space: [x0,y0,x1,y1]
+  const BB = { hwachae:[190,137,1915,1985], yangzhi:[373,44,1764,2133], mochi:[84,35,2106,2063], sando:[0,224,2089,1880], cut9:[51,234,2160,1856], cupfruit:[53,109,2099,1987], goguma:[32,373,2122,1924] };
+  const items = [
+    ['cut9',     750, 445, 1870, -8, 1, 0.80],
+    ['mochi',    750, 1195, 1745, 8, 2, 0.70],
+    ['yangzhi',  700, 250, 2420, -7, 3, 0.60],
+    ['cupfruit', 640, 1290, 2445, 6, 3, 0.80],
+    ['hwachae',  1040, 800, 2290, -3, 5, 0.72],
+    ['sando',    660, 425, 2925, 8, 6, 0.86],
+    ['goguma',   680, 1160, 2895, -7, 6, 0.86],
+  ];
+  const host = document.getElementById('cluster');
+  for (const [n, S, vx, vy, rot, z, cw] of items) {
+    const b = BB[n], k = S / 2160;
+    const fx = (b[0] + b[2]) / 2 * k, fy = (b[1] + b[3]) / 2 * k;
+    const left = vx - fx, top = vy - fy;
+    const d = document.createElement('div');
+    d.className = 'p'; d.id = 'p_' + n;
+    d.style.cssText = `left:${left}px;top:${top}px;width:${S}px;height:${S}px;z-index:${z};transform:rotate(${rot}deg);transform-origin:${fx}px ${fy}px`;
+    const vw = (b[2] - b[0]) * k, bot = b[3] * k;
+    const cwid = vw * cw, ch = Math.max(70, vw * 0.16);
+    d.innerHTML = `<div class="cs" style="left:${fx - cwid/2 + 18}px;top:${bot - ch*0.55}px;width:${cwid}px;height:${ch}px"></div><img src="${A}${n}.png" alt="">`;
+    host.appendChild(d);
+  }
+})();
+</script>
+</body>
+</html>

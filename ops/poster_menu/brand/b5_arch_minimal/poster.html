@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하복당 아치 미니멀</title>
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/dm-serif-display/400.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/dm-serif-display/400-italic.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/nanum-myeongjo/700.css">
+<link rel="stylesheet" href="file:///home/user/123/ads_meta/fonts/nanum-myeongjo/800.css">
+<style>
+@font-face { font-family: 'Pretendard'; src: url('file:///home/user/123/ads_meta/fonts/PretendardVariable.ttf') format('truetype'); font-weight: 100 950; }
+:root {
+  --or: #FD5D01; --or-d: #E04E00; --or-l: #FF7A2B;
+  --cream: #FFF4E6; --brown: #3A1705; --yel: #FFD24A;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1600px; height: 4000px; overflow: hidden; background: var(--cream); }
+#poster { position: relative; width: 1600px; height: 4000px; overflow: hidden; background: var(--cream); }
+.abs { position: absolute; }
+
+/* frame hairline */
+.frame { left: 40px; top: 40px; width: 1520px; height: 3360px; border: 2px solid var(--brown); border-bottom: none; opacity: .85; }
+
+/* top logo + hairlines */
+.logo { left: 680px; top: 92px; width: 240px; height: 186.7px; }
+.hl { height: 2px; background: var(--brown); }
+.dot { width: 12px; height: 12px; border-radius: 50%; background: var(--or); }
+
+/* arch */
+.arch { left: 150px; top: 500px; width: 1300px; height: 2200px; border-radius: 650px 650px 0 0;
+  background: radial-gradient(ellipse 85% 60% at 50% 34%, #FF7A2B 0%, #FD5D01 52%, #E85400 100%); overflow: hidden; }
+.arch-line { left: 124px; top: 474px; width: 1352px; height: 2226px; border: 2px solid var(--brown); border-bottom: none; border-radius: 676px 676px 0 0; }
+.arch-inner { left: 182px; top: 532px; width: 1236px; height: 2168px; border: 2px solid rgba(255,244,230,.55); border-bottom: none; border-radius: 620px 620px 0 0; }
+.sun { border-radius: 50%; background: radial-gradient(circle at 50% 45%, #FFF8EE 0%, #FFF4E6 60%, #FFE6C8 100%); }
+.mark { opacity: .16; overflow: hidden; }
+.mark img { position: absolute; left: 0; top: 0; }
+
+/* products */
+.prod { position: absolute; display: block; }
+.shadow { position: absolute; border-radius: 50%; }
+
+/* type */
+.curve { left: 0; top: 0; width: 1600px; height: 1300px; }
+.curve text { font-family: 'DM Serif Display', serif; font-size: 128px; fill: var(--or); }
+.headline { left: 0; width: 1600px; text-align: center; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 232px; line-height: 1.06; color: var(--cream); letter-spacing: -0.02em; z-index: 5; }
+.ydot { width: 18px; height: 18px; border-radius: 50%; background: var(--yel); }
+.sub { left: 0; width: 1600px; text-align: center; font-family: 'Nanum Myeongjo', serif; font-weight: 800; font-size: 60px; line-height: 1; color: var(--brown); letter-spacing: 0.32em; }
+.menu { left: 0; width: 1600px; text-align: center; font-family: 'Pretendard', sans-serif; font-weight: 500; font-size: 46px; line-height: 1.55; color: var(--brown); }
+.menu .s { color: var(--or); font-weight: 700; padding: 0 0.28em; }
+
+/* footer */
+.foot { left: 0; top: 3400px; width: 1600px; height: 600px; background: var(--or); }
+.foot-hl { left: 80px; width: 1440px; height: 2px; background: rgba(255,244,230,.6); }
+.ask { left: 0; width: 1600px; display: flex; align-items: center; justify-content: center; gap: 26px; font-family: 'Pretendard', sans-serif; font-weight: 800; font-size: 64px; line-height: 1; color: #fff; letter-spacing: -0.01em; }
+.ask .ic { width: 92px; height: 92px; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.field { left: 450px; width: 700px; height: 140px; border-radius: 70px; background: var(--cream); box-shadow: inset 0 4px 10px rgba(58,23,5,.12); }
+</style>
+</head>
+<body>
+<div id="poster">
+  <div class="abs frame"></div>
+
+  <!-- top -->
+  <div class="abs hl" style="left:120px; top:186px; width:500px;"></div>
+  <div class="abs hl" style="left:980px; top:186px; width:500px;"></div>
+  <div class="abs dot" style="left:614px; top:181px;"></div>
+  <div class="abs dot" style="left:974px; top:181px;"></div>
+  <img class="abs logo" src="file:///home/user/123/ops/poster_menu/assets/logo_o_4x.png" alt="">
+
+  <!-- curved FRUIT & DESSERT -->
+  <svg class="abs curve" viewBox="0 0 1600 1300" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="arcp" d="M 90 1150 A 710 710 0 0 1 1510 1150" fill="none"/>
+    </defs>
+    <text id="ctext" letter-spacing="10"><textPath href="#arcp" startOffset="50%" text-anchor="middle">FRUIT &amp; DESSERT</textPath></text>
+  </svg>
+
+  <!-- arch -->
+  <div class="abs arch-line"></div>
+  <div class="abs arch" id="arch"></div>
+  <div class="abs arch-inner"></div>
+  <div class="abs hl" style="left:80px; top:2699px; width:1440px;"></div>
+  
+  <div id="stage"></div>
+
+  <!-- type -->
+  <div class="abs headline" id="headline">오늘도<br>과일은?</div>
+  <div class="abs ydot" id="yd1"></div><div class="abs ydot" id="yd2"></div>
+  <div class="abs hl" id="shl1" style="width:150px"></div><div class="abs hl" id="shl2" style="width:150px"></div>
+  <div class="abs sub" id="sub">생과일 디저트 전문점</div>
+  <div class="abs menu" id="menu">과일화채<span class="s">·</span>양쯔깐누<span class="s">·</span>수제 모찌<span class="s">·</span>과일 산도<br>9구 커팅과일<span class="s">·</span>컵과일<span class="s">·</span>군고구마</div>
+
+  <!-- footer -->
+  <div class="abs foot"></div>
+  <div class="abs ask" id="ask"><span class="ic"><svg width="54" height="54" viewBox="0 0 24 24"><path fill="#FD5D01" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg></span><span>단체주문 · 포장 문의</span></div>
+  <div class="abs field" id="field"></div>
+  <div class="abs" style="left:40px; top:3400px; width:1520px; height:3560px; height:560px; border:2px solid rgba(255,244,230,.7); border-top:none;"></div>
+</div>
+
+<script>
+const A = 'file:///home/user/123/ops/poster_menu/assets/';
+// object bounding boxes (alpha>240) in the 2160 source
+const BB = {
+  hwachae: [226,158,1883,1977], yangzhi: [388,51,1756,2123], mochi: [96,47,2092,2053],
+  sando: [84,241,2080,1869], cut9: [63,244,2159,1837], cupfruit: [61,117,2090,1977], goguma: [174,382,1984,1793]
+};
+// objW: rendered object width; cx: object centre x; by: object bottom y; z: depth
+// sh: list of contact shadows [cxOffset(frac of objW), widthFrac, heightPx, dyPx(from bottom), alpha]
+const P = [
+  { n:'hwachae',  objW:480, cx:470,  by:1975, z:10, sh:[[0,0.92,70,-14,.42]] },
+  { n:'cupfruit', objW:630, cx:1140, by:1985, z:10, sh:[[-0.28,0.42,58,-10,.42],[0.03,0.36,46,-108,.34],[0.30,0.34,40,-196,.3]] },
+  { n:'yangzhi',  objW:430, cx:800,  by:2010, z:12, sh:[[0,0.96,70,-12,.45]] },
+  { n:'cut9',     objW:740, cx:490,  by:2480, z:20, sh:[[0,1.0,110,-30,.42]] },
+  { n:'mochi',    objW:680, cx:1110, by:2530, z:22, sh:[[0,1.0,100,-24,.42]] },
+  { n:'sando',    objW:450, cx:600,  by:2747, z:30, sh:[[0,0.98,60,-8,.40]] },
+  { n:'goguma', src:'goguma_clean.png', objW:500, cx:1000, by:2790, z:32, sh:[[0,0.95,80,-30,.40]] },
+];
+const stage = document.getElementById('stage');
+const F = 1.06, AX = 800, AY = 1359;
+for (const p of P) {
+  p.objW *= F; p.cx = AX + (p.cx-AX)*F; p.by = AY + (p.by-AY)*F; p.sh = p.sh.map(s => [s[0], s[1], s[2]*F, s[3]*F, s[4]]);
+  const b = BB[p.n]; const bw = b[2]-b[0]; const k = p.objW / bw; const S = 2160 * k;
+  const left = p.cx - k*(b[0]+b[2])/2; const top = p.by - k*b[3];
+  for (const s of p.sh) {
+    const d = document.createElement('div'); d.className = 'shadow';
+    const w = p.objW*s[1]; const h = s[2];
+    d.style.cssText = `left:${p.cx + s[0]*p.objW - w/2}px; top:${p.by + s[3] - h/2}px; width:${w}px; height:${h}px; z-index:${p.z-1};` +
+      `background: radial-gradient(ellipse closest-side at 50% 50%, rgba(58,23,5,${s[4]}) 0%, rgba(58,23,5,${s[4]*0.55}) 45%, rgba(58,23,5,0) 100%);`;
+    stage.appendChild(d);
+  }
+  const im = document.createElement('img'); im.className = 'prod'; im.src = (p.src || (A + 'c_' + p.n + '.png'));
+  im.style.cssText = `left:${left}px; top:${top}px; width:${S}px; height:${S}px; z-index:${p.z}; filter: drop-shadow(10px 18px 22px rgba(58,23,5,.30)) drop-shadow(2px 4px 4px rgba(58,23,5,.18));`;
+  stage.appendChild(im);
+}
+// vertical type positions
+const T = { headline: 690, sub: 2990, menu: 3092, ask: 3555, field: 3705 };
+for (const k in T) document.getElementById(k).style.top = T[k] + 'px';
+// hairlines flanking the sub line
+const sub = document.getElementById('sub');
+const r = document.createRange(); r.selectNodeContents(sub); const rb = r.getBoundingClientRect();
+const hy = T.sub + 30;
+Object.assign(document.getElementById('shl1').style, { left: (rb.left - 190) + 'px', top: hy + 'px' });
+Object.assign(document.getElementById('shl2').style, { left: (rb.right + 40 - 0.32*60) + 'px', top: hy + 'px' });
+// yellow dots at both ends of the curved line
+const ct = document.getElementById('ctext'); const L = ct.getComputedTextLength();
+const half = (L/2 + 34) / 710; const cy = 1150, R = 748;
+const p1 = [800 - R*Math.sin(half), cy - R*Math.cos(half)], p2 = [800 + R*Math.sin(half), cy - R*Math.cos(half)];
+Object.assign(document.getElementById('yd1').style, { left: (p1[0]-9)+'px', top: (p1[1]-9)+'px' });
+Object.assign(document.getElementById('yd2').style, { left: (p2[0]-9)+'px', top: (p2[1]-9)+'px' });
+</script>
+</body>
+</html>
