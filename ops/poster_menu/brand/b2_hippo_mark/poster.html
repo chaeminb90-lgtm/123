@@ -47,10 +47,9 @@ body { position: relative; font-family: 'Pretendard', sans-serif; color: var(--c
 
 /* products */
 #stage { left: 0; top: 0; width: 1600px; height: 4000px; }
-.pool { left: 40px; top: 2640px; width: 1520px; height: 520px; border-radius: 50%;
-  background: radial-gradient(ellipse at center, rgba(150,38,0,.38) 0%, rgba(150,38,0,.18) 45%, rgba(150,38,0,0) 70%); }
-.cshadow { border-radius: 50%; background: radial-gradient(ellipse at center, rgba(58,23,5,.62) 0%, rgba(58,23,5,.32) 40%, rgba(58,23,5,0) 70%); }
-.prod { filter: drop-shadow(10px 18px 16px rgba(70,20,0,.38)); }
+/* two-step round cream stage (drawn in #stagesvg) */
+.stagesvg { left: 0; top: 0; width: 1600px; height: 4000px; overflow: visible; }
+.prod { filter: drop-shadow(7px 9px 9px rgba(70,20,0,.30)); }
 
 /* sign-off */
 .signoff { left: 0; right: 0; top: 3122px; text-align: center; }
@@ -88,7 +87,7 @@ body { position: relative; font-family: 'Pretendard', sans-serif; color: var(--c
 
 <div id="confetti"></div>
 
-<div class="abs pool"></div>
+<svg class="abs stagesvg" id="stagesvg" viewBox="0 0 1600 4000" xmlns="http://www.w3.org/2000/svg"></svg>
 <div class="abs" id="stage"></div>
 
 <div class="abs signoff"><span class="pill">생과일 디저트 전문점</span></div>
@@ -114,29 +113,87 @@ const A = 'file:///home/user/123/ops/poster_menu/assets/';
 // products: bbox in 2160 space [x0,y0,x1,y1]; target cx, bottom, object width
 const BB = { hwachae:[190,137,1915,1985], yangzhi:[373,44,1764,2133], mochi:[84,35,2106,2063], sando:[0,224,2089,1880],
              cut9:[51,234,2160,1856], cupfruit:[53,109,2099,1987], goguma:[173,381,1985,1798] };
+// footprints in 2160 image space [cx, cy, rx, ry]: where each product touches the surface it stands on
+const FP = {
+  mochi:   [[420,2012,300,42],[1100,1968,265,32],[1760,1966,255,34],[1080,1912,940,26]],
+  cut9:    [[640,1826,300,22],[1120,1796,300,22],[1600,1762,300,22]],
+  cupfruit:[[558,1900,275,78],[1150,1578,245,56],[1680,1312,225,54]],
+  hwachae: [[1045,1888,520,92]],
+  yangzhi: [[1045,2070,330,56]],
+  sando:   [[410,1782,290,22],[1075,1850,330,22],[1745,1797,300,22]],
+  goguma:  [[1010,1758,370,40],[1500,1648,250,32],[420,1508,220,30]]
+};
+// stage: wide low round platform + smaller round tier set back on it (cy = centre of each top face)
+const ST = { cx: 800,
+  low: { a: 740, b: 222, cy: 2800, h: 70 },
+  top: { a: 520, b: 156, cy: 2460, h: 200 } };
 const ITEMS = [
-  // back row: trays propped up behind
-  { n:'mochi',    cx: 405, bottom: 2575, w: 560, sh: .10 },
-  { n:'cut9',     cx: 1195, bottom: 2570, w: 610, sh: .10 },
-  // middle row: cups and bowl
-  { n:'cupfruit', cx: 395, bottom: 2815, w: 560, sh: .13 },
-  { n:'hwachae',  cx: 1205, bottom: 2815, w: 420, sh: .14 },
-  { n:'yangzhi',  cx: 800, bottom: 2790, w: 300, sh: .17 },
-  // front row: low items
-  { n:'sando',    cx: 585, bottom: 3045, w: 470, sh: .13 },
-  { n:'goguma',   cx: 1040, bottom: 3050, w: 440, sh: .15 },
+  // upper tier: trays at the back, mango cup front-centre
+  { n:'mochi',    cx: 575,  bottom: 2520, w: 470, on:'top' },
+  { n:'cut9',     cx: 1050, bottom: 2550, w: 510, on:'top' },
+  { n:'yangzhi',  cx: 800,  bottom: 2608, w: 280, on:'top' },
+  // lower platform: bowl + cups on the wings, sandwiches + sweet potatoes on the front ledge
+  { n:'hwachae',  cx: 285,  bottom: 2900, w: 410, on:'low' },
+  { n:'cupfruit', cx: 1335, bottom: 2945, w: 430, on:'low' },
+  { n:'sando',    cx: 520,  bottom: 2980, w: 380, on:'low' },
+  { n:'goguma',   cx: 1075, bottom: 2985, w: 360, on:'low' },
 ];
+const geo = it => { const b = BB[it.n], s = it.w / (b[2]-b[0]);
+  return { s, x0: it.cx - it.w/2 - b[0]*s, y0: it.bottom - b[3]*s }; };
+const C = ST.cx, L = ST.low, T = ST.top, TB = T.cy + T.h;
+const f = v => v.toFixed(1);
+const ell = (cx, cy, a, b, at) => `<ellipse cx="${f(cx)}" cy="${f(cy)}" rx="${f(a)}" ry="${f(b)}" ${at||''}/>`;
+const front = (cy, a, b) => `M ${C-a} ${cy} A ${a} ${b} 0 0 0 ${C+a} ${cy}`;
+const back  = (cy, a, b) => `M ${C-a} ${cy} A ${a} ${b} 0 0 1 ${C+a} ${cy}`;
+const side  = (cy, a, b, h) => `M ${C-a} ${cy} L ${C-a} ${cy+h} A ${a} ${b} 0 0 0 ${C+a} ${cy+h} L ${C+a} ${cy} A ${a} ${b} 0 0 1 ${C-a} ${cy} Z`;
+const contact = surf => ITEMS.filter(it => it.on === surf).map(it => { const g = geo(it);
+  return FP[it.n].map(p => { const x = g.x0 + p[0]*g.s, y = g.y0 + p[1]*g.s, rx = p[2]*g.s, ry = p[3]*g.s;
+    return ell(x+10, y+5, rx*1.22+10, ry*1.8+8, 'fill="url(#shSoft)"') + ell(x+3, y+1.5, rx*1.04+3, ry*1.15+2, 'fill="url(#shCore)"'); }).join(''); }).join('');
+const tierSurface = (S, id) => `
+  <path d="${side(S.cy, S.a, S.b, S.h)}" fill="url(#sideG)"/>
+  <g clip-path="url(#c${id}Side)">
+    <path d="${front(S.cy+S.h, S.a, S.b)}" fill="none" stroke="#7A3208" stroke-opacity=".30" stroke-width="24" filter="url(#b6)"/>
+    <path d="${front(S.cy+7, S.a, S.b)}" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="10" filter="url(#b2)"/>
+  </g>
+  ${ell(C, S.cy, S.a, S.b, 'fill="url(#topG)"')}
+  <path d="${back(S.cy, S.a, S.b)}" fill="none" stroke="#C9874E" stroke-opacity=".22" stroke-width="2"/>
+  <g clip-path="url(#c${id}Top)"><path d="${front(S.cy-4, S.a, S.b)}" fill="none" stroke="#FFFFFF" stroke-opacity=".6" stroke-width="8" filter="url(#b2)"/></g>
+  <path d="${front(S.cy, S.a, S.b)}" fill="none" stroke="#FFFFFF" stroke-opacity=".95" stroke-width="3" filter="url(#b1)"/>`;
+document.getElementById('stagesvg').innerHTML = `
+<defs>
+  <linearGradient id="sideG" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#F1D8BA"/><stop offset=".15" stop-color="#FFF5E8"/><stop offset=".38" stop-color="#FCEAD4"/>
+    <stop offset=".68" stop-color="#EFCCA6"/><stop offset=".93" stop-color="#D9A274"/><stop offset="1" stop-color="#E1AE82"/>
+  </linearGradient>
+  <radialGradient id="topG" cx=".36" cy=".28" r=".85">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#FFF7EC"/><stop offset="1" stop-color="#F5E1C6"/>
+  </radialGradient>
+  <radialGradient id="shSoft"><stop offset="0" stop-color="#6E2A05" stop-opacity=".34"/><stop offset=".55" stop-color="#6E2A05" stop-opacity=".14"/><stop offset="1" stop-color="#6E2A05" stop-opacity="0"/></radialGradient>
+  <radialGradient id="shCore"><stop offset="0" stop-color="#4A1A02" stop-opacity=".62"/><stop offset=".6" stop-color="#4A1A02" stop-opacity=".3"/><stop offset="1" stop-color="#4A1A02" stop-opacity="0"/></radialGradient>
+  <filter id="b1" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation=".8"/></filter>
+  <filter id="b2" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur stdDeviation="2.5"/></filter>
+  <filter id="b6" x="-10%" y="-40%" width="120%" height="180%"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="b16" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="b28" x="-20%" y="-60%" width="140%" height="220%"><feGaussianBlur stdDeviation="28"/></filter>
+  <clipPath id="cLowTop">${ell(C, L.cy, L.a, L.b)}</clipPath>
+  <clipPath id="cTopTop">${ell(C, T.cy, T.a, T.b)}</clipPath>
+  <clipPath id="cLowSide"><path d="${side(L.cy, L.a, L.b, L.h)}"/></clipPath>
+  <clipPath id="cTopSide"><path d="${side(T.cy, T.a, T.b, T.h)}"/></clipPath>
+</defs>
+${ell(C+48, L.cy+L.h+24, L.a+34, L.b+30, 'fill="#6E1C00" fill-opacity=".40" filter="url(#b28)"')}
+${ell(C+12, L.cy+L.h+5, L.a+6, L.b+6, 'fill="#5A1600" fill-opacity=".55" filter="url(#b6)"')}
+${tierSurface(L, 'Low')}
+<g clip-path="url(#cLowTop)">
+  ${ell(C+36, TB+16, T.a+30, T.b+24, 'fill="#82320A" fill-opacity=".34" filter="url(#b16)"')}
+  ${ell(C+6, TB+3, T.a+4, T.b+3, 'fill="#5F2004" fill-opacity=".45" filter="url(#b6)"')}
+  ${contact('low')}
+</g>
+${tierSurface(T, 'Top')}
+<g clip-path="url(#cTopTop)">${contact('top')}</g>`;
 const st = document.getElementById('stage');
-ITEMS.forEach((it, i) => {
-  const b = BB[it.n], bw = b[2]-b[0], bh = b[3]-b[1];
-  const imgW = it.w * 2160 / bw, s = imgW / 2160, h = bh * s;
-  const top = it.bottom - h, left = it.cx - it.w/2;
-  const sh = document.createElement('div'); sh.className = 'abs cshadow';
-  const shW = it.w * 1.02, shH = it.w * it.sh;
-  Object.assign(sh.style, { left: (it.cx - shW/2 + 14) + 'px', top: (it.bottom - shH*0.55) + 'px', width: shW + 'px', height: shH + 'px', zIndex: i*2 });
-  st.appendChild(sh);
+ITEMS.forEach((it, i) => { const g = geo(it);
   const im = document.createElement('img'); im.className = 'abs prod'; im.src = it.n === 'goguma' ? 'goguma_clean.png' : A + 'c_' + it.n + '.png';
-  Object.assign(im.style, { width: imgW + 'px', height: imgW + 'px', left: (left - b[0]*s) + 'px', top: (top - b[1]*s) + 'px', zIndex: i*2+1 });
+  Object.assign(im.style, { width: (2160*g.s) + 'px', height: (2160*g.s) + 'px', left: g.x0 + 'px', top: g.y0 + 'px', zIndex: i+1 });
   st.appendChild(im);
 });
 // confetti dots around the circle (deterministic)

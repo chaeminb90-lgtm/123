@@ -76,6 +76,7 @@ html, body { width: 1600px; height: 4000px; overflow: hidden; background: var(--
   <div class="abs arch-line"></div>
   <div class="abs arch" id="arch"></div>
   <div class="abs arch-inner"></div>
+  <div class="abs" style="left:42px; top:2700px; width:1516px; height:300px; background: linear-gradient(to bottom, rgba(205,150,95,.20), rgba(205,150,95,.07) 45%, rgba(205,150,95,0));"></div>
   <div class="abs hl" style="left:80px; top:2699px; width:1440px;"></div>
   
   <div id="stage"></div>
@@ -101,27 +102,96 @@ const BB = {
   hwachae: [226,158,1883,1977], yangzhi: [388,51,1756,2123], mochi: [96,47,2092,2053],
   sando: [84,241,2080,1869], cut9: [63,244,2159,1837], cupfruit: [61,117,2090,1977], goguma: [174,382,1984,1793]
 };
-// objW: rendered object width; cx: object centre x; by: object bottom y; z: depth
-// sh: list of contact shadows [cxOffset(frac of objW), widthFrac, heightPx, dyPx(from bottom), alpha]
-const P = [
-  { n:'hwachae',  objW:480, cx:470,  by:1975, z:10, sh:[[0,0.92,70,-14,.42]] },
-  { n:'cupfruit', objW:630, cx:1140, by:1985, z:10, sh:[[-0.28,0.42,58,-10,.42],[0.03,0.36,46,-108,.34],[0.30,0.34,40,-196,.3]] },
-  { n:'yangzhi',  objW:430, cx:800,  by:2010, z:12, sh:[[0,0.96,70,-12,.45]] },
-  { n:'cut9',     objW:740, cx:490,  by:2480, z:20, sh:[[0,1.0,110,-30,.42]] },
-  { n:'mochi',    objW:680, cx:1110, by:2530, z:22, sh:[[0,1.0,100,-24,.42]] },
-  { n:'sando',    objW:450, cx:600,  by:2747, z:30, sh:[[0,0.98,60,-8,.40]] },
-  { n:'goguma', src:'goguma_clean.png', objW:500, cx:1000, by:2790, z:32, sh:[[0,0.95,80,-30,.40]] },
-];
 const stage = document.getElementById('stage');
-const F = 1.06, AX = 800, AY = 1359;
+// ---- stepped cream plinths (separate blocks, lowest in front, tallest at the back) ----
+// L/R: x extent, yF: front-top edge (front rim), D: visible depth of the top face, H: visible front face height
+const BL = [
+  { id:'b3', L:200, R:1400, yF:1905, D:245, H:380, z:6,  seed:11 },
+  { id:'b2', L:160, R:1440, yF:2490, D:240, H:140, z:15, seed:23 },
+  { id:'b1', L:104, R:1496, yF:2770, D:170, H:110, z:25, seed:37, floor:true },
+];
+const NS = 'http://www.w3.org/2000/svg';
+function topPath(b, rx, ry) {
+  const {L, R, yF, D} = b, yB = yF - D;
+  return `M${L},${yB+ry} A${rx},${ry} 0 0 1 ${L+rx},${yB} H${R-rx} A${rx},${ry} 0 0 1 ${R},${yB+ry} V${yF-ry} A${rx},${ry} 0 0 1 ${R-rx},${yF} H${L+rx} A${rx},${ry} 0 0 1 ${L},${yF-ry} Z`;
+}
+function facePath(b, rx, ry) {
+  const {L, R, yF, H} = b;
+  return `M${L},${yF-ry} A${rx},${ry} 0 0 0 ${L+rx},${yF} H${R-rx} A${rx},${ry} 0 0 0 ${R},${yF-ry} V${yF-ry+H} A${rx},${ry} 0 0 1 ${R-rx},${yF+H} H${L+rx} A${rx},${ry} 0 0 1 ${L},${yF-ry+H} Z`;
+}
+BL.forEach((b, i) => {
+  const W = b.R - b.L, rx = 46, ry = 14, yB = b.yF - b.D, id = b.id;
+  const f = x => (x / W).toFixed(4);
+  const behind = BL[i - 1]; // the taller block standing behind this one casts onto this top face
+  const cx = (b.L + b.R) / 2, cyv = b.yF + b.H / 2 - b.D / 2;
+  let s = `<defs>
+    <linearGradient id="${id}tg" gradientUnits="userSpaceOnUse" x1="0" y1="${yB}" x2="0" y2="${b.yF}">
+      <stop offset="0" stop-color="#F7E4D0"/><stop offset=".35" stop-color="#FCF0E3"/><stop offset="1" stop-color="#FFFBF5"/></linearGradient>
+    <linearGradient id="${id}th" gradientUnits="userSpaceOnUse" x1="${b.L}" y1="0" x2="${b.R}" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#7a4a22" stop-opacity=".09"/></linearGradient>
+    <linearGradient id="${id}fg" gradientUnits="userSpaceOnUse" x1="${b.L}" y1="0" x2="${b.R}" y2="0">
+      <stop offset="0" stop-color="#FFFDF9"/><stop offset="${f(16)}" stop-color="#FBF3E9"/><stop offset="${f(rx+8)}" stop-color="#F5E9DA"/>
+      <stop offset=".5" stop-color="#EFE0CD"/><stop offset="${f(W-rx-8)}" stop-color="#E5D1BA"/><stop offset="${f(W-12)}" stop-color="#D6BEA2"/><stop offset="1" stop-color="#E2CDB5"/></linearGradient>
+    <linearGradient id="${id}fv" gradientUnits="userSpaceOnUse" x1="0" y1="${b.yF-ry}" x2="0" y2="${b.yF-ry+b.H}">
+      <stop offset="0" stop-color="#fff" stop-opacity=".0"/><stop offset="${(ry/b.H).toFixed(3)}" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="${((ry+16)/b.H).toFixed(3)}" stop-color="#fff" stop-opacity="0"/><stop offset="${(1-34/b.H).toFixed(3)}" stop-color="#6b3a14" stop-opacity="0"/><stop offset="1" stop-color="#6b3a14" stop-opacity=".13"/></linearGradient>
+    <linearGradient id="${id}rim" gradientUnits="userSpaceOnUse" x1="${b.L}" y1="0" x2="${b.R}" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset=".55" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+    <clipPath id="${id}tc"><path d="${topPath(b, rx, ry)}"/></clipPath>
+    <clipPath id="${id}sc"><path d="${topPath(b, rx, ry)}"/><path d="${facePath(b, rx, ry)}"/></clipPath>
+    <filter id="${id}b14" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="14"/></filter>
+    <filter id="${id}b9" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+    <filter id="${id}b3" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="${id}b1" x="-10%" y="-200%" width="120%" height="500%"><feGaussianBlur stdDeviation="1.4"/></filter>
+    <filter id="${id}vn" filterUnits="userSpaceOnUse" x="${cx-W}" y="${cyv-W}" width="${2*W}" height="${2*W}" color-interpolation-filters="sRGB">
+      <feTurbulence type="turbulence" baseFrequency="0.0022 0.0105" numOctaves="4" seed="${b.seed}" result="t"/>
+      <feColorMatrix in="t" type="matrix" values="0 0 0 0 0.50  0 0 0 0 0.47  0 0 0 0 0.45  -5 0 0 0 1.0"/>
+      <feGaussianBlur stdDeviation="0.8"/>
+    </filter>
+  </defs>`;
+  if (b.floor) {
+    // soft cast shadow on the cream floor (falls right/forward) + tight contact line
+    s += `<rect x="${b.L+30}" y="${b.yF+b.H-26}" width="${W+16}" height="58" rx="29" fill="#5a2c0c" opacity=".26" filter="url(#${id}b14)"/>`;
+    s += `<rect x="${b.L+8}" y="${b.yF+b.H-9}" width="${W+4}" height="14" rx="7" fill="#4a2208" opacity=".38" filter="url(#${id}b3)"/>`;
+  }
+  s += `<path d="${facePath(b, rx, ry)}" fill="url(#${id}fg)"/><path d="${facePath(b, rx, ry)}" fill="url(#${id}fv)"/>`;
+  s += `<path d="${topPath(b, rx, ry)}" fill="url(#${id}tg)"/><path d="${topPath(b, rx, ry)}" fill="url(#${id}th)"/>`;
+  // faint grey marble veining
+  s += `<g clip-path="url(#${id}sc)"><g opacity=".13" transform="rotate(-17 ${cx} ${cyv})"><rect x="${cx-W}" y="${cyv-W}" width="${2*W}" height="${2*W}" fill="#000" filter="url(#${id}vn)"/></g></g>`;
+  if (behind) {
+    // shadow of the taller block behind, falling onto this top face (offset right)
+    s += `<g clip-path="url(#${id}tc)"><rect x="${behind.L+26}" y="${yB-30}" width="${behind.R-behind.L}" height="62" fill="#6b350f" opacity=".22" filter="url(#${id}b9)"/>`;
+    s += `<rect x="${behind.L+6}" y="${yB-6}" width="${behind.R-behind.L}" height="12" fill="#5a2c0c" opacity=".22" filter="url(#${id}b3)"/></g>`;
+  }
+  // rear edge definition + front rim highlight
+  s += `<path d="M${b.L},${yB+ry} A${rx},${ry} 0 0 1 ${b.L+rx},${yB} H${b.R-rx} A${rx},${ry} 0 0 1 ${b.R},${yB+ry}" fill="none" stroke="#9a6a40" stroke-opacity=".22" stroke-width="1.5"/>`;
+  const rimD = `M${b.L},${b.yF-ry} A${rx},${ry} 0 0 0 ${b.L+rx},${b.yF} H${b.R-rx} A${rx},${ry} 0 0 0 ${b.R},${b.yF-ry}`;
+  s += `<path d="${rimD}" fill="none" stroke="url(#${id}rim)" stroke-width="7" opacity=".45" filter="url(#${id}b1)"/>`;
+  s += `<path d="${rimD}" fill="none" stroke="url(#${id}rim)" stroke-width="2.2"/>`;
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('width', '1600'); svg.setAttribute('height', '4000'); svg.setAttribute('viewBox', '0 0 1600 4000');
+  svg.style.cssText = `position:absolute; left:0; top:0; z-index:${b.z}; overflow:visible; pointer-events:none;`;
+  svg.innerHTML = s; stage.appendChild(svg);
+});
+
+// products: objW = rendered object width, cx = object centre x, by = object bottom y (rests on its block's top face)
+// sh: contact shadows [dx, w, h, dy, alpha] in px relative to (cx, by)
+const P = [
+  { n:'hwachae',  objW:450, cx:450,  by:1870, z:10, sh:[[0,262,22,-8,.55],[12,330,52,-14,.26]] },
+  { n:'cupfruit', objW:590, cx:1112, by:1876, z:10, sh:[[-147,140,18,-6,.55],[16,150,18,-100,.5],[179,132,16,-178,.45],[0,520,60,-90,.16]] },
+  { n:'yangzhi',  objW:400, cx:800,  by:1884, z:12, sh:[[-6,214,20,-7,.58],[8,280,46,-12,.28]] },
+  { n:'cut9',     objW:610, cx:480,  by:2462, z:20, sh:[[-130,270,22,-6,.5],[70,310,22,-18,.5],[10,600,64,-18,.24]] },
+  { n:'mochi',    objW:580, cx:1120, by:2468, z:22, sh:[[-202,185,20,-6,.55],[16,185,20,-24,.5],[205,185,20,-21,.5],[0,580,60,-22,.24]] },
+  { n:'sando',    objW:450, cx:500,  by:2740, z:30, sh:[[-147,128,16,-20,.5],[0,152,16,-4,.55],[146,128,16,-15,.5],[6,480,46,-12,.24]] },
+  { n:'goguma', src:'goguma_clean.png', objW:490, cx:1090, by:2745, z:32, sh:[[-24,224,24,-8,.55],[110,184,22,-40,.45],[-170,124,18,-78,.4],[0,500,72,-30,.24]] },
+];
 for (const p of P) {
-  p.objW *= F; p.cx = AX + (p.cx-AX)*F; p.by = AY + (p.by-AY)*F; p.sh = p.sh.map(s => [s[0], s[1], s[2]*F, s[3]*F, s[4]]);
   const b = BB[p.n]; const bw = b[2]-b[0]; const k = p.objW / bw; const S = 2160 * k;
   const left = p.cx - k*(b[0]+b[2])/2; const top = p.by - k*b[3];
   for (const s of p.sh) {
     const d = document.createElement('div'); d.className = 'shadow';
-    const w = p.objW*s[1]; const h = s[2];
-    d.style.cssText = `left:${p.cx + s[0]*p.objW - w/2}px; top:${p.by + s[3] - h/2}px; width:${w}px; height:${h}px; z-index:${p.z-1};` +
+    const w = s[1], h = s[2];
+    d.style.cssText = `left:${p.cx + s[0] - w/2}px; top:${p.by + s[3] - h/2}px; width:${w}px; height:${h}px; z-index:${p.z-1};` +
       `background: radial-gradient(ellipse closest-side at 50% 50%, rgba(58,23,5,${s[4]}) 0%, rgba(58,23,5,${s[4]*0.55}) 45%, rgba(58,23,5,0) 100%);`;
     stage.appendChild(d);
   }

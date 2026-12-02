@@ -42,16 +42,18 @@ body { position: relative; font-family: 'Pretendard', sans-serif; color: var(--c
 /* products */
 .prod { position: absolute; display: block; }
 .prod img { width: 100%; height: 100%; display: block; filter: drop-shadow(12px 22px 22px rgba(80, 22, 0, .36)); }
-.cshadow { position: absolute; border-radius: 50%; background: radial-gradient(ellipse at 50% 50%, rgba(70,18,0,.55) 0%, rgba(70,18,0,.28) 40%, rgba(70,18,0,0) 70%); }
+.pod { position: absolute; overflow: visible; }
+.podshadow { position: absolute; border-radius: 50%; mix-blend-mode: multiply; }
+.floor { left: 20px; width: 1560px; border-radius: 50%; }
 
 /* bottom */
 .menu { left: 0; width: 1600px; text-align: center; font-size: 47px; font-weight: 600; color: var(--cream); letter-spacing: -0.005em; line-height: 1.5; }
 .menu .dot { color: var(--yel); padding: 0 .18em; }
-.band { z-index: 7; left: 0; top: 3160px; width: 1600px; height: 840px; background: var(--od); border-radius: 50% 50% 0 0 / 90px 90px 0 0; }
-.ask { z-index: 8; left: 0; width: 1600px; top: 3505px; text-align: center; font-size: 62px; font-weight: 800; color: var(--cream); line-height: 1; letter-spacing: -0.01em; }
-.contact { z-index: 8; left: 50%; top: 3650px; width: 900px; margin-left: -450px; height: 140px; display: flex; align-items: center; gap: 40px; }
+.band { z-index: 70; left: 0; top: 3160px; width: 1600px; height: 840px; background: var(--od); border-radius: 50% 50% 0 0 / 90px 90px 0 0; }
+.ask { z-index: 71; left: 0; width: 1600px; top: 3505px; text-align: center; font-size: 62px; font-weight: 800; color: var(--cream); line-height: 1; letter-spacing: -0.01em; }
+.contact { z-index: 71; left: 50%; top: 3650px; width: 900px; margin-left: -450px; height: 140px; display: flex; align-items: center; gap: 40px; }
 .phone { width: 140px; height: 140px; border-radius: 50%; background: var(--yel); display: flex; align-items: center; justify-content: center; flex: none; }
-.rule { z-index: 8; left: 50%; top: 3432px; width: 1100px; margin-left: -550px; height: 2px; background: rgba(255,244,230,.32); }
+.rule { z-index: 71; left: 50%; top: 3432px; width: 1100px; margin-left: -550px; height: 2px; background: rgba(255,244,230,.32); }
 .field { width: 700px; height: 140px; border-radius: 70px; background: var(--cream); flex: none; box-shadow: inset 0 4px 10px rgba(58,23,5,.12); }
 </style>
 </head>
@@ -64,11 +66,12 @@ body { position: relative; font-family: 'Pretendard', sans-serif; color: var(--c
 <div class="abs sub">생과일 디저트 전문점</div>
 
 <div class="abs big fruit" id="fruit" style="z-index:1">FRUIT</div>
-<div class="abs big dessert" id="dessert" style="z-index:6"><i>&amp;</i>DESSERT</div>
+<div class="abs big dessert" id="dessert" style="z-index:60"><i>&amp;</i>DESSERT</div>
 
+<div class="abs floor" id="floor" style="z-index:2"></div>
 <div id="stage"></div>
 
-<div class="abs menu" id="menu" style="z-index:8">과일화채<span class="dot">·</span>양쯔깐누<span class="dot">·</span>수제 모찌<span class="dot">·</span>과일 산도<span class="dot">·</span>9구 커팅과일<span class="dot">·</span>컵과일<span class="dot">·</span>군고구마</div>
+<div class="abs menu" id="menu" style="z-index:71">과일화채<span class="dot">·</span>양쯔깐누<span class="dot">·</span>수제 모찌<span class="dot">·</span>과일 산도<span class="dot">·</span>9구 커팅과일<span class="dot">·</span>컵과일<span class="dot">·</span>군고구마</div>
 
 <div class="abs band"></div>
 <div class="abs rule"></div>
@@ -86,40 +89,132 @@ const BB = {
   hwachae: [219,152,1888,1979], yangzhi: [384,49,1758,2126], mochi: [93,44,2097,2055],
   sando: [82,237,2083,1872], cut9: [60,241,2159,1844], cupfruit: [59,116,2092,1979], goguma: [172,379,1986,1806]
 };
+// contact footprints in source px: [cx, cy, rx, ry, rotDeg]
+const FP = {
+  hwachae: [[1040,1790,505,190,0]],
+  yangzhi: [[1055,1985,385,140,0]],
+  mochi:   [[1060,1955,935,95,-1]],
+  sando:   [[1060,1818,350,52,0],[400,1748,300,52,0],[1745,1768,310,52,0]],
+  cut9:    [[1120,1748,900,110,-3.8]],
+  cupfruit:[[560,1905,265,80,0],[1140,1567,235,70,0],[1665,1307,205,62,0]],
+  goguma:  [[1010,1665,800,135,0]]
+};
 const A = 'file:///home/user/123/ops/poster_menu/assets/';
-// name, content width, base centre x, base y, z, shadow width factor
-const P = [
-  ['hwachae', 530, 330, 1700, 2, .80],
-  ['cupfruit', 670, 1215, 1720, 2, .92],
-  ['yangzhi', 420, 780, 1660, 2, .80],
-  ['mochi', 660, 425, 2280, 3, .95],
-  ['sando', 640, 1160, 2190, 3, .95],
-  ['cut9', 820, 1140, 2760, 4, .92],
-  ['goguma', 680, 620, 2775, 4, .90],
-];
+const NS = 'http://www.w3.org/2000/svg';
 const stage = document.getElementById('stage');
-for (const [n, cw, bx, by, z, sf] of P) {
+
+// podiums: cx, ty = top-face centre y, W, H = side height (top-face centre -> bottom-face centre), z
+const PODS = {
+  hw:   { cx: 330,  ty: 1482, W: 520, H: 1000, z: 10 },
+  cups: { cx: 1130, ty: 1452, W: 900, H: 1000, z: 11 },
+  sa:   { cx: 795,  ty: 2000, W: 480, H: 600,  z: 26 },
+  mo:   { cx: 315,  ty: 2152, W: 590, H: 420,  z: 22 },
+  ct:   { cx: 1280, ty: 2132, W: 620, H: 440,  z: 22 },
+  go:   { cx: 805,  ty: 2465, W: 560, H: 170,  z: 30 },
+};
+// products: name, content width, footprint-centre screen x, y (of first footprint), podium
+const P = [
+  ['hwachae', 490, 330, 1500, 'hw'],
+  ['yangzhi', 370, 790, 1496, 'cups'],
+  ['cupfruit', 600, 1118, 1538, 'cups'],
+  ['sando', 450, 795, 2014, 'sa'],
+  ['mochi', 550, 305, 2172, 'mo'],
+  ['cut9', 610, 1292, 2150, 'ct'],
+  ['goguma', 520, 806, 2482, 'go'],
+];
+
+let uid = 0;
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; }
+
+function buildPod(p, contacts) {
+  const id = 'p' + (uid++);
+  const W = p.W, ry = W * 0.15, rx = W / 2, H = p.H, pad = 60;
+  // floor cast shadow (light from upper left -> falls to the right)
+  const fl = document.createElement('div');
+  fl.className = 'podshadow';
+  Object.assign(fl.style, { left: (p.cx - rx * 1.05 + W * 0.13) + 'px', top: (p.ty + H - ry * 1.15 + 10) + 'px', width: (W * 1.1) + 'px', height: (ry * 2.5) + 'px', zIndex: p.z - 1,
+    background: 'radial-gradient(ellipse closest-side, rgba(150,40,0,.55) 0%, rgba(150,40,0,.32) 50%, rgba(150,40,0,0) 100%)', filter: 'blur(10px)' });
+  stage.appendChild(fl);
+  const ao = document.createElement('div');
+  ao.className = 'podshadow';
+  Object.assign(ao.style, { left: (p.cx - rx * 1.02 + 6) + 'px', top: (p.ty + H - ry * 1.02 + 4) + 'px', width: (W * 1.04) + 'px', height: (ry * 2.12) + 'px', zIndex: p.z - 1,
+    background: 'radial-gradient(ellipse closest-side, rgba(110,28,0,.65) 0%, rgba(110,28,0,.5) 80%, rgba(110,28,0,0) 100%)', filter: 'blur(4px)' });
+  stage.appendChild(ao);
+
+  const svg = el('svg', { width: W + pad * 2, height: H + ry * 2 + pad * 2, viewBox: `${-pad} ${-pad} ${W + pad * 2} ${H + ry * 2 + pad * 2}` });
+  svg.classList.add('pod');
+  Object.assign(svg.style, { left: (p.cx - rx - pad) + 'px', top: (p.ty - ry - pad) + 'px', zIndex: p.z });
+  const defs = el('defs', {}, svg);
+  const side = el('linearGradient', { id: id + 's', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  [[0, '#F1E0CB'], [.10, '#FBF0E2'], [.26, '#FFF8EF'], [.42, '#FDF1E3'], [.62, '#F5E4D0'], [.80, '#EBD3B8'], [.93, '#DFC0A0'], [1, '#E4C8AA']]
+    .forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, side));
+  const sideV = el('linearGradient', { id: id + 'v', x1: 0, x2: 0, y1: 0, y2: 1 }, defs);
+  // offsets relative to the side path bbox: top-face centre (0) -> front of bottom face (1)
+  const hh = H + ry;
+  [[0, 'rgb(150,80,30)', .10], [24, 'rgb(150,80,30)', .04], [70, 'rgb(150,80,30)', 0], [Math.max(80, hh - 170), 'rgb(255,110,30)', 0], [hh - 18, 'rgb(240,95,15)', .20], [hh, 'rgb(150,45,5)', .32]]
+    .forEach(([y, c, a]) => el('stop', { offset: Math.min(1, y / hh), 'stop-color': c, 'stop-opacity': a }, sideV));
+  const top = el('radialGradient', { id: id + 't', cx: .34, cy: .28, r: .85 }, defs);
+  [[0, '#FFFDF8'], [.55, '#FFF5E8'], [1, '#F6E3CB']].forEach(([o, c]) => el('stop', { offset: o, 'stop-color': c }, top));
+  const rimG = el('linearGradient', { id: id + 'r', x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  [[0, 0], [.12, .95], [.45, .85], [.75, .35], [.95, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#FFFFFF', 'stop-opacity': a }, rimG));
+  const blur = el('filter', { id: id + 'b', x: '-10%', y: '-50%', width: '120%', height: '200%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 1.3 }, blur);
+  const cb = el('filter', { id: id + 'c', x: '-30%', y: '-80%', width: '160%', height: '260%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 7 }, cb);
+  const cb2 = el('filter', { id: id + 'd', x: '-30%', y: '-80%', width: '160%', height: '260%' }, defs);
+  el('feGaussianBlur', { stdDeviation: 2.5 }, cb2);
+  const clip = el('clipPath', { id: id + 'k' }, defs);
+  el('ellipse', { cx: rx, cy: ry, rx: rx, ry: ry }, clip);
+
+  const sidePath = `M0,${ry} L0,${ry + H} A${rx},${ry} 0 0 0 ${W},${ry + H} L${W},${ry} Z`;
+  el('path', { d: sidePath, fill: `url(#${id}s)` }, svg);
+  el('path', { d: sidePath, fill: `url(#${id}v)` }, svg);
+  el('ellipse', { cx: rx, cy: ry, rx: rx, ry: ry, fill: `url(#${id}t)` }, svg);
+  // contact shadows on the top face, clipped to it
+  const g = el('g', { 'clip-path': `url(#${id}k)` }, svg);
+  g.style.mixBlendMode = 'multiply';
+  for (const c of contacts) {
+    const x = c.x - (p.cx - rx), y = c.y - (p.ty - ry);
+    const t = `rotate(${c.rot} ${x} ${y})`;
+    // soft spread, falling slightly right
+    el('ellipse', { cx: x + c.rx * 0.10, cy: y + c.ry * 0.25, rx: c.rx * 1.22, ry: c.ry * 1.45, fill: 'rgba(120,52,14,.30)', filter: `url(#${id}c)`, transform: t }, g);
+    // dark core right under the base
+    el('ellipse', { cx: x + c.rx * 0.03, cy: y + c.ry * 0.06, rx: c.rx * 1.02, ry: c.ry * 1.08, fill: 'rgba(85,30,6,.62)', filter: `url(#${id}d)`, transform: t }, g);
+  }
+  // thin soft highlight on the front rim
+  el('path', { d: `M2,${ry + 1} A${rx - 2},${ry - 1} 0 0 0 ${W - 2},${ry + 1}`, fill: 'none', stroke: `url(#${id}r)`, 'stroke-width': 3.2, filter: `url(#${id}b)` }, svg);
+  stage.appendChild(svg);
+}
+
+const contactsByPod = {};
+const placed = [];
+for (const [n, cw, sx, sy, pod] of P) {
   const [x0, y0, x1, y1] = BB[n];
-  const S = cw / ((x1 - x0) / 2160);
-  const k = S / 2160;
-  const cx = (x0 + x1) / 2 * k;
-  const left = bx - cx, top = by - y1 * k;
-  const sh = document.createElement('div');
-  sh.className = 'cshadow';
-  const sw = cw * sf, shh = cw * 0.16;
-  Object.assign(sh.style, { left: (bx - sw / 2 + 14) + 'px', top: (by - shh * 0.62) + 'px', width: sw + 'px', height: shh + 'px', zIndex: z });
-  stage.appendChild(sh);
+  const S = cw / ((x1 - x0) / 2160), k = S / 2160;
+  const f0 = FP[n][0];
+  const left = sx - f0[0] * k, top = sy - f0[1] * k;
+  (contactsByPod[pod] = contactsByPod[pod] || []);
+  for (const f of FP[n]) contactsByPod[pod].push({ x: left + f[0] * k, y: top + f[1] * k, rx: f[2] * k, ry: f[3] * k, rot: f[4] });
+  placed.push({ n, left, top, S, z: PODS[pod].z + 1 });
+}
+for (const key in PODS) buildPod(PODS[key], contactsByPod[key] || []);
+for (const q of placed) {
   const d = document.createElement('div');
   d.className = 'prod';
-  Object.assign(d.style, { left: left + 'px', top: top + 'px', width: S + 'px', height: S + 'px', zIndex: z });
-  d.innerHTML = '<img src="' + A + 'c_' + n + '.png" alt="">';
+  Object.assign(d.style, { left: q.left + 'px', top: q.top + 'px', width: q.S + 'px', height: q.S + 'px', zIndex: q.z });
+  d.innerHTML = '<img src="' + A + 'c_' + q.n + '.png" alt="">';
   stage.appendChild(d);
 }
+// floor ellipse
+const fl = document.getElementById('floor');
+Object.assign(fl.style, { top: '2400px', height: '500px',
+  background: 'radial-gradient(ellipse closest-side, #FFA060 0%, #FF9653 60%, #FF8B45 90%, rgba(255,139,69,0) 100%)' });
 // giant type positions (cap-top based)
 const fr = document.getElementById('fruit');
-fr.style.top = (800 - 462 * 0.08) + 'px';
+fr.style.top = (770 - 462 * 0.08) + 'px';
 const de = document.getElementById('dessert');
-de.style.top = (2590 - 256 * 0.08) + 'px';
+de.style.top = (2660 - 256 * 0.08) + 'px';
+document.querySelector('.sub').style.top = '2965px';
 document.getElementById('menu').style.top = '3300px';
 </script>
 </body>
