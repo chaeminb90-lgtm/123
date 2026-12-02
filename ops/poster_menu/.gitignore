@@ -4,3 +4,5 @@ assets/p_*.png
 assets/c_*.png
 assets/fruit_grid_12.png
 assets/logo_from_poster.png
+brand/*/poster.png
+brand/*/img/

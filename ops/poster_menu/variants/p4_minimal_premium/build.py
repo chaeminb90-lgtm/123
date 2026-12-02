@@ -53,53 +53,91 @@ def process(name, w=None, h=None):
 
 # ---------------- layout ----------------
 W, H = 1600, 4000
-FOOT = 3590            # footer top
+FOOT = 3604            # footer top
 ORANGE, DEEP, LIGHT, CREAM, INK, YEL = '#FD5D01', '#E04E00', '#FF7A2B', '#FFF4E6', '#3A1705', '#FFD24A'
+AXL, AXR = 720, 880    # label axis: right-aligned labels end at AXL, left-aligned labels start at AXR
+CXL, CXR = 430, 1170   # product centres for left / right items
 
-HERO = ('hwachae', '과일화채', dict(h=800))
-ROWS = [
-    [('yangzhi', '양쯔깐누', dict(h=560)), ('mochi', '수제 모찌', dict(w=560))],
-    [('sando', '과일 산도', dict(w=630)), ('cut9', '9구 커팅과일', dict(w=670))],
-    [('cupfruit', '컵과일', dict(w=580)), ('goguma', '군고구마', dict(w=670))],
+ITEMS = [  # name, label, size (content px), nominal height used for the zig-zag rhythm
+    ('yangzhi', '양쯔깐누', dict(h=600)),
+    ('mochi', '수제 모찌', dict(w=540)),
+    ('sando', '과일 산도', dict(w=640)),
+    ('cut9', '9구 커팅과일', dict(w=680)),
+    ('cupfruit', '컵과일', dict(w=580)),
+    ('goguma', '군고구마', dict(w=690)),
 ]
-COLX = [420, 1180]
+HN = 520               # nominal product band height
+LB = 140               # label block height (number row + name row)
+GAP = 22
+P = HN // 2 + LB // 2 + GAP
 
 els = []
-num = 1
 
 
-DIM = {}
+def glow(cx, cy, w, h, a=.9):
+    els.append(f'<div class="glow" style="left:{round(cx - w / 2)}px;top:{round(cy - h / 2)}px;width:{round(w)}px;height:{round(h)}px;'
+               f'background:radial-gradient(ellipse closest-side,rgba(255,255,255,{a}) 0%,rgba(255,255,255,{a * .55:.2f}) 45%,rgba(255,255,255,0) 100%)"></div>')
 
 
-def product(name, label, size, cx, shelf, n, hero=False):
-    w, h = DIM[name] if name in DIM else process(name, **size)
+def put(name, size, cx, shelf):
+    w, h = process(name, **size)
     x, y = round(cx - w / 2), shelf - h + 6        # sit 6px into the line so the base covers it
-    sw = round(w * 0.80)
-    els.append(f'<div class="cs" style="left:{round(cx - sw / 2)}px;top:{shelf - 22}px;width:{sw}px;height:40px"></div>')
-    els.append(f'<img class="pr{" hero" if hero else ""}" src="img/{name}.png" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">')
-    cls = 'lab hero-lab' if hero else 'lab'
-    els.append(f'<div class="{cls}" style="left:{cx - 400}px;top:{shelf + (26 if hero else 22)}px">'
-               f'<span class="no">{n:02d}</span><span class="dash"></span><span class="nm">{label}</span></div>')
-    return w, h
+    glow(cx, shelf - h * .5, w * 1.35, h * 1.15)
+    sw = round(w * 0.82)
+    els.append(f'<div class="cs" style="left:{round(cx - sw / 2)}px;top:{shelf - 20}px;width:{sw}px;height:38px"></div>')
+    els.append(f'<img class="pr" src="img/{name}.png" style="left:{x}px;top:{y}px;width:{w}px;height:{h}px">')
+    return x, y, w, h
 
 
-# hero
-HERO_SHELF = 1488
-els.append(f'<div class="line" style="top:{HERO_SHELF}px"></div>')
-product(*HERO, cx=800, shelf=HERO_SHELF, n=1, hero=True)
+def line(x0, x1, y, dot_at):
+    els.append(f'<div class="line" style="left:{x0}px;top:{y}px;width:{x1 - x0}px"></div>')
+    els.append(f'<div class="dot" style="left:{dot_at - 5}px;top:{y - 4}px"></div>')
 
-top = HERO_SHELF + 26 + 80 + 46
-n = 2
-for row in ROWS:
-    # place: shelf = top + tallest
-    dims = [process(nm, **sz) for nm, lb, sz in row]
-    DIM.update({nm: d for (nm, lb, sz), d in zip(row, dims)})
-    shelf = top + max(d[1] for d in dims)
-    els.append(f'<div class="line" style="top:{shelf}px"></div>')
-    for (nm, lb, sz), cx in zip(row, COLX):
-        product(nm, lb, sz, cx, shelf, n); n += 1
-    top = shelf + 22 + 74 + 42
-print('last row label bottom', top - 42, 'footer', FOOT)
+
+def label(n, text, cy, side, hero=False):
+    """side='L' -> label sits left of centre, right-aligned at AXL; 'R' -> left-aligned at AXR"""
+    cls = 'lab hero' if hero else 'lab'
+    if side == 'L':
+        pos = f'right:{W - (AXL - (80 if hero else 0))}px;align-items:flex-end'
+        row = f'<div class="r1"><span class="dash"></span><span class="no">{n:02d}</span></div>'
+    else:
+        pos = f'left:{AXR}px;align-items:flex-start'
+        row = f'<div class="r1"><span class="no">{n:02d}</span><span class="dash"></span></div>'
+    hh = 190 if hero else LB
+    els.append(f'<div class="{cls}" style="{pos};top:{round(cy - hh / 2)}px;height:{hh}px">{row}<div class="nm">{text}</div></div>')
+    return round(cy - hh / 2), round(cy + hh / 2)
+
+
+# hero: right side, label left
+HT, HH = 644, 800
+hero_shelf = HT + HH
+glow(1060, 1040, 1250, 980, .95)
+hx, hy, hw, hh = put('hwachae', dict(h=HH), 1095, hero_shelf)
+line(640, W - 80, hero_shelf, 640)
+c1 = HT + HH // 2 + 10
+l1 = label(1, '과일화채', c1, 'L', hero=True)
+print('hero', hx, hy, hw, hh, 'label01', l1)
+
+t = max(l1[1] + 34, hero_shelf + 2 + 26 + LB // 2 - HN // 2)
+t += 20
+log = []
+for i, (name, text, size) in enumerate(ITEMS):
+    n = i + 2
+    side_prod = 'L' if n % 2 == 0 else 'R'
+    shelf = t + HN
+    if side_prod == 'L':
+        x, y, w, h = put(name, size, CXL, shelf)
+        line(80, 780, shelf, 780)
+        lb = label(n, text, t + HN // 2 + 6, 'R')
+    else:
+        x, y, w, h = put(name, size, CXR, shelf)
+        line(820, W - 80, shelf, 820)
+        lb = label(n, text, t + HN // 2 + 6, 'L')
+    log.append((n, name, side_prod, 'img', x, y, w, h, 'shelf', shelf, 'label', lb))
+    t += P
+for r in log:
+    print(*r)
+print('last shelf', log[-1][9], 'footer', FOOT)
 
 phone = ('M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57'
          '.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 '
@@ -114,34 +152,35 @@ html = f'''<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>하
 *{{margin:0;padding:0;box-sizing:border-box}}
 html,body{{width:{W}px;height:{H}px;overflow:hidden;background:{CREAM}}}
 body{{position:relative;font-family:'Gowun Batang',serif;color:{INK}}}
-.abs,.line,.cs,.pr,.lab{{position:absolute}}
+.abs,.line,.cs,.pr,.lab,.glow,.dot{{position:absolute}}
 .wash{{position:absolute;left:0;top:0;width:{W}px;height:{FOOT}px;
   background:radial-gradient(ellipse 760px 560px at 800px 1110px,#fff 0%,rgba(255,255,255,.85) 38%,rgba(255,255,255,0) 100%)}}
-.logo{{position:absolute;left:{800 - 100}px;top:62px;width:200px;height:{round(200 * 840 / 1080)}px}}
+.logo{{position:absolute;left:{800 - 100}px;top:54px;width:200px;height:{round(200 * 840 / 1080)}px}}
 .hair{{position:absolute;height:2px;background:{ORANGE}}}
 .dot{{position:absolute;width:10px;height:10px;border-radius:50%;background:{ORANGE}}}
-.en{{position:absolute;left:0;width:{W}px;top:238px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;
+.en{{position:absolute;left:0;width:{W}px;top:232px;text-align:center;font-family:'Playfair Display',serif;font-style:italic;
   font-weight:400;font-size:104px;line-height:1;color:{ORANGE};letter-spacing:.5px}}
-.kr{{position:absolute;left:0;width:{W}px;top:350px;text-align:center;font-weight:700;font-size:150px;line-height:1.1;letter-spacing:-2px;color:{INK}}}
-.sub{{position:absolute;left:0;width:{W}px;top:566px;display:flex;justify-content:center;align-items:center;gap:30px}}
+.kr{{position:absolute;left:0;width:{W}px;top:338px;text-align:center;font-weight:700;font-size:150px;line-height:1.1;letter-spacing:-2px;color:{INK}}}
+.sub{{position:absolute;left:0;width:{W}px;top:550px;display:flex;justify-content:center;align-items:center;gap:30px}}
 .sub span.t{{font-weight:700;font-size:46px;line-height:1;letter-spacing:.34em;margin-right:-.34em;color:{INK}}}
 .sub span.d{{display:block;width:64px;height:2px;background:{ORANGE}}}
-.line{{left:80px;width:{W - 160}px;height:2px;background:{ORANGE}}}
-.cs{{border-radius:50%;background:radial-gradient(ellipse at center,rgba(58,23,5,.34) 0%,rgba(58,23,5,.14) 45%,rgba(58,23,5,0) 72%)}}
-.pr{{display:block;filter:drop-shadow(0 16px 20px rgba(90,38,8,.18)) drop-shadow(0 4px 5px rgba(90,38,8,.16))}}
-.lab{{width:800px;display:flex;justify-content:center;align-items:center;gap:18px;height:74px}}
-.lab .no{{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:46px;line-height:1;color:{ORANGE};padding-top:4px}}
-.lab .dash{{display:block;width:40px;height:2px;background:{ORANGE}}}
-.lab .nm{{font-weight:700;font-size:58px;line-height:1;letter-spacing:-.5px;color:{INK}}}
-.hero-lab .nm{{font-size:68px}} .hero-lab .no{{font-size:52px}} .hero-lab .dash{{width:52px}}
+.line{{height:2px;background:{ORANGE}}}
+.dot{{width:10px;height:10px;border-radius:50%;background:{ORANGE}}}
+.cs{{border-radius:50%;background:radial-gradient(ellipse closest-side,rgba(58,23,5,.36) 0%,rgba(58,23,5,.15) 50%,rgba(58,23,5,0) 100%)}}
+.pr{{display:block;filter:drop-shadow(0 18px 22px rgba(90,38,8,.17)) drop-shadow(0 4px 5px rgba(90,38,8,.15))}}
+.lab{{display:flex;flex-direction:column;justify-content:center;gap:14px;white-space:nowrap}}
+.lab .r1{{display:flex;align-items:center;gap:18px}}
+.lab .no{{font-family:'Playfair Display',serif;font-style:italic;font-weight:500;font-size:58px;line-height:1;color:{ORANGE};font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1}}
+.lab .dash{{display:block;width:56px;height:2px;background:{ORANGE}}}
+.lab .nm{{font-weight:700;font-size:66px;line-height:1.05;letter-spacing:-1px;color:{INK}}}
+.lab.hero .no{{font-size:76px}} .lab.hero .dash{{width:80px}} .lab.hero .nm{{font-size:88px}}
 .foot{{position:absolute;left:0;top:{FOOT}px;width:{W}px;height:{H - FOOT}px;background:{ORANGE}}}
 .foot .t{{position:absolute;left:0;width:{W}px;top:64px;text-align:center;font-weight:700;font-size:66px;line-height:1;color:#fff;letter-spacing:1px}}
 .foot .ic{{position:absolute;left:{800 - 455}px;top:{H - FOOT - 70 - 150 + 15}px;width:120px;height:120px}}
 .foot .pill{{position:absolute;left:{800 - 455 + 150}px;top:{H - FOOT - 70 - 150}px;width:760px;height:150px;border-radius:75px;background:{CREAM}}}
 </style></head><body>
-<div class="wash"></div>
-<div class="hair" style="left:80px;top:139px;width:{800 - 100 - 40 - 80}px"></div>
-<div class="hair" style="left:{800 + 100 + 40}px;top:139px;width:{W - 80 - 940}px"></div>
+<div class="hair" style="left:80px;top:131px;width:{800 - 100 - 40 - 80}px"></div>
+<div class="hair" style="left:{800 + 100 + 40}px;top:131px;width:{W - 80 - 940}px"></div>
 <img class="logo" src="file://{A}/logo_o_4x.png">
 <div class="en">FRUIT &amp; DESSERT</div>
 <div class="kr">오늘도 과일은?</div>

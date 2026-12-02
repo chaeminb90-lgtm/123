@@ -19,7 +19,7 @@ body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased;colo
 .logo{left:100px;top:76px;width:270px;height:210px}
 .ask{right:100px;top:124px;font-size:104px;font-weight:900;color:var(--y);letter-spacing:-0.03em;line-height:1;white-space:nowrap}
 .hl{left:92px;top:318px;font-weight:900;font-size:246px;line-height:0.86;letter-spacing:-0.045em;white-space:nowrap;color:var(--w)}
-.hl .amp{color:transparent;-webkit-text-stroke:7px var(--y)}
+.hl .amp{--sw:7px;--nc:var(--y);--bgc:var(--o)}
 .tag{left:100px;top:0;transform-origin:0 0;transform:rotate(-5.356deg);background:var(--cr);color:var(--br);
   font-size:54px;font-weight:850;letter-spacing:-0.02em;line-height:1;padding:24px 46px 26px;border-radius:999px;white-space:nowrap;
   box-shadow:0 14px 0 rgba(58,23,5,.22)}
@@ -32,16 +32,18 @@ body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased;colo
 
 /* ---------- labels ---------- */
 .lab{position:absolute;transform-origin:0 0;transform:rotate(-5.356deg);display:flex;align-items:flex-end;gap:26px;white-space:nowrap}
-.lab .n{font-weight:900;font-size:132px;line-height:.78;letter-spacing:-0.04em;color:transparent;-webkit-text-stroke:4px var(--nc)}
+.ol{position:relative;display:inline-block;color:transparent;-webkit-text-stroke:calc(var(--sw) * 2) var(--nc)}
+.ol::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--bgc);-webkit-text-stroke:0}
+.lab .n{--sw:4px;font-weight:900;font-size:132px;line-height:.78;letter-spacing:-0.04em}
 .lab .t{font-weight:900;font-size:66px;line-height:1;letter-spacing:-0.035em;color:var(--tc);padding-bottom:2px}
-.on-cream{--nc:var(--o);--tc:var(--br)}
-.on-orange{--nc:var(--cr);--tc:var(--w)}
-.on-brown{--nc:var(--o);--tc:var(--cr)}
+.on-cream{--nc:var(--o);--tc:var(--br);--bgc:var(--cr)}
+.on-orange{--nc:var(--cr);--tc:var(--w);--bgc:var(--o)}
+.on-brown{--nc:var(--o);--tc:var(--cr);--bgc:var(--br)}
 
 .hero-lab{position:absolute;transform-origin:0 0;transform:rotate(-5.356deg);white-space:nowrap}
 .hero-lab .menu{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:800;letter-spacing:.34em;color:var(--y);margin-bottom:26px}
 .hero-lab .menu i{display:block;width:70px;height:6px;background:var(--y);border-radius:3px}
-.hero-lab .n{font-weight:900;font-size:220px;line-height:.78;letter-spacing:-0.05em;color:transparent;-webkit-text-stroke:5px var(--o)}
+.hero-lab .n{--sw:5px;--nc:var(--o);--bgc:var(--br);font-weight:900;font-size:220px;line-height:.78;letter-spacing:-0.05em}
 .hero-lab .t{font-weight:900;font-size:112px;line-height:1;letter-spacing:-0.04em;color:var(--cr);margin-top:30px}
 
 /* ---------- footer ---------- */
@@ -58,7 +60,7 @@ body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased;colo
   <!-- header -->
   <img class="abs logo" src="file:///home/user/123/ops/poster_menu/assets/logo_w_4x.png" alt="">
   <div class="abs ask">오늘도 과일은?</div>
-  <div class="abs hl">FRUIT <span class="amp">&amp;</span><br>DESSERT</div>
+  <div class="abs hl">FRUIT <span class="amp ol" data-t="&amp;">&amp;</span><br>DESSERT</div>
   <div class="abs tag" id="tag">생과일 디저트 전문점</div>
 
   <div id="items"></div>
@@ -134,7 +136,7 @@ function prod(name, cx, uTop, shadow){
 function lab(num, text, x, uTop, cls){
   const d = document.createElement('div');
   d.className = 'lab ' + cls;
-  d.innerHTML = `<span class="n">${num}</span><span class="t">${text}</span>`;
+  d.innerHTML = `<span class="n ol" data-t="${num}">${num}</span><span class="t">${text}</span>`;
   d.style.left = x + 'px'; d.style.top = yAt(uTop, x) + 'px';
   items.appendChild(d);
 }
@@ -143,7 +145,7 @@ function lab(num, text, x, uTop, cls){
 prod('hwachae', 1130, 760 + SL*1130, 'sh-b');
 const hl = document.createElement('div');
 hl.className = 'hero-lab';
-hl.innerHTML = `<div class="menu"><i></i>MENU</div><div class="n">01</div><div class="t">과일화채</div>`;
+hl.innerHTML = `<div class="menu"><i></i>MENU</div><div class="n ol" data-t="01">01</div><div class="t">과일화채</div>`;
 hl.style.left = '100px'; hl.style.top = yAt(E.e1 + 130, 100) + 'px';
 items.appendChild(hl);
 
