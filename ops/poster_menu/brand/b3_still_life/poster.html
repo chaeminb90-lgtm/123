@@ -27,6 +27,9 @@ html,body{width:1600px;height:4000px;overflow:hidden;background:var(--o)}
     linear-gradient(180deg, rgba(240,86,0,0) 0px, #EF5500 260px, #E65000 900px, #D84A00 1700px, #CC4500 2120px);
 }
 .abs{position:absolute}
+.grain{position:absolute;inset:0;z-index:5;opacity:.10;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .5  0 0 0 0 .5  0 0 0 0 .5  0 0 0 1.2 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>");}
+.logo,.title,.headline,.sub,.menu,.footer,.rule{z-index:70}
 /* pedestal pieces */
 .ped-side{position:absolute}
 .ped-top{position:absolute;border-radius:50%}
@@ -57,6 +60,7 @@ html,body{width:1600px;height:4000px;overflow:hidden;background:var(--o)}
 <body>
 <div class="poster" id="poster">
   <div class="floor"></div>
+  <div class="grain"></div>
   <img class="mural" src="img/mark_w.png" alt="">
 
   <img class="logo" src="file:///home/user/123/ops/poster_menu/assets/logo_w_4x.png" alt="">
@@ -122,15 +126,15 @@ const AR={hwachae:1400/1294,yangzhi:1400/928,mochi:1400/1394,sando:1133/1400,cut
 
 // upper (back) tier and lower (front) pedestal
 pedestal({cx:800,cy:1290,rx:560,ry:150,h:560,z:10});
-pedestal({cx:800,cy:1890,rx:900,ry:250,h:150,z:30,floorShadow:true});
+pedestal({cx:800,cy:1885,rx:900,ry:265,h:150,z:30,floorShadow:true});
 
 // back row on upper tier
 prod({src:'yangzhi', cx:810, base:1305, w:365, ar:AR.yangzhi, z:20, sk:.04});
 prod({src:'cupfruit',cx:480, base:1370, w:615, ar:AR.cupfruit,z:22, sk:.06});
 prod({src:'hwachae', cx:1150,base:1375, w:495, ar:AR.hwachae, z:22, sk:.06});
 // middle row
-prod({src:'cut9',    cx:405, base:1765, w:700, ar:AR.cut9,    z:40, sk:.035, sr:.18});
-prod({src:'mochi',   cx:1215,base:1765, w:660, ar:AR.mochi,   z:40, sk:.02, sr:.16});
+prod({src:'cut9',    cx:420, base:1770, w:700, ar:AR.cut9,    z:40, sk:.035, sr:.18});
+prod({src:'mochi',   cx:1195,base:1775, w:660, ar:AR.mochi,   z:40, sk:.02, sr:.16});
 // front row
 prod({src:'sando',   cx:640, base:2070, w:520, ar:AR.sando,   z:50, sk:.015, sr:.15});
 prod({src:'goguma',  cx:1090,base:2085, w:550, ar:AR.goguma,  z:52, sk:.05, sr:.16});
