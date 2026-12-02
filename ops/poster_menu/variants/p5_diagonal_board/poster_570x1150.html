@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>하복당 메뉴보드</title>
+<style>
+@font-face{font-family:'Pretendard';src:url(file:///home/user/123/ads_meta/fonts/PretendardVariable.ttf) format('truetype');font-weight:100 950;font-display:block}
+:root{
+  --o:#FD5D01; --od:#E04E00; --ol:#FF7A2B; --cr:#FFF4E6; --br:#3A1705; --y:#FFD24A; --w:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1600px;height:3228.07px;overflow:hidden;background:var(--o)}
+body{font-family:'Pretendard',sans-serif;-webkit-font-smoothing:antialiased;color:var(--w)}
+#poster{position:relative;width:1600px;height:4000px;overflow:visible;background:transparent;transform-origin:0 0;transform:translateX(154.386px) scale(0.807018)}
+#bg{position:absolute;left:-193px;top:0;width:1986px;height:4000px}
+.abs{position:absolute}
+
+/* ---------- header ---------- */
+.logo{left:100px;top:76px;width:270px;height:210px}
+.ask{right:100px;top:124px;font-size:104px;font-weight:900;color:var(--y);letter-spacing:-0.03em;line-height:1;white-space:nowrap}
+.hl{left:92px;top:318px;font-weight:900;font-size:246px;line-height:0.86;letter-spacing:-0.045em;white-space:nowrap;color:var(--w)}
+.hl .amp{--sw:7px;--nc:var(--y);--bgc:var(--o)}
+.tag{left:100px;top:0;transform-origin:0 0;transform:rotate(-5.356deg);background:var(--cr);color:var(--br);
+  font-size:54px;font-weight:850;letter-spacing:-0.02em;line-height:1;padding:24px 46px 26px;border-radius:999px;white-space:nowrap;
+  box-shadow:0 14px 0 rgba(58,23,5,.22)}
+
+/* ---------- products ---------- */
+.prod{position:absolute;display:block}
+.sh-o{filter:drop-shadow(0 34px 26px rgba(70,20,0,.55)) drop-shadow(0 8px 8px rgba(70,20,0,.35))}
+.sh-b{filter:drop-shadow(0 34px 30px rgba(0,0,0,.6)) drop-shadow(0 8px 8px rgba(0,0,0,.4))}
+.sh-c{filter:drop-shadow(0 30px 26px rgba(90,40,10,.38)) drop-shadow(0 8px 8px rgba(90,40,10,.25))}
+
+/* ---------- labels ---------- */
+.lab{position:absolute;transform-origin:0 0;transform:rotate(-5.356deg);display:flex;align-items:flex-end;gap:26px;white-space:nowrap}
+.ol{position:relative;display:inline-block;color:transparent;-webkit-text-stroke:calc(var(--sw) * 2) var(--nc)}
+.ol::after{content:attr(data-t);position:absolute;left:0;top:0;color:var(--bgc);-webkit-text-stroke:0}
+.lab .n{--sw:4px;font-weight:900;font-size:132px;line-height:.78;letter-spacing:-0.04em}
+.lab .t{font-weight:900;font-size:66px;line-height:1;letter-spacing:-0.035em;color:var(--tc);padding-bottom:2px}
+.on-cream{--nc:var(--o);--tc:var(--br);--bgc:var(--cr)}
+.on-orange{--nc:var(--cr);--tc:var(--w);--bgc:var(--o)}
+.on-brown{--nc:var(--o);--tc:var(--cr);--bgc:var(--br)}
+
+.hero-lab{position:absolute;transform-origin:0 0;transform:rotate(-5.356deg);white-space:nowrap}
+.hero-lab .menu{display:flex;align-items:center;gap:18px;font-size:34px;font-weight:800;letter-spacing:.34em;color:var(--y);margin-bottom:26px}
+.hero-lab .menu i{display:block;width:70px;height:6px;background:var(--y);border-radius:3px}
+.hero-lab .n{--sw:5px;--nc:var(--o);--bgc:var(--br);font-weight:900;font-size:220px;line-height:.78;letter-spacing:-0.05em}
+.hero-lab .t{font-weight:900;font-size:112px;line-height:1;letter-spacing:-0.04em;color:var(--cr);margin-top:30px}
+
+/* ---------- footer ---------- */
+.ft-t{left:0;width:1600px;text-align:center;font-weight:850;font-size:66px;letter-spacing:-0.02em;line-height:1;color:var(--w)}
+.ft-row{left:0;width:1600px;display:flex;justify-content:center;align-items:center;gap:36px}
+.ft-row svg{width:128px;height:128px;display:block}
+.pill{width:760px;height:150px;border-radius:75px;background:var(--w);box-shadow:inset 0 -6px 0 rgba(58,23,5,.10), 0 16px 0 rgba(58,23,5,.20)}
+</style>
+</head>
+<body>
+<div id="poster">
+  <svg id="bg" viewBox="-193 0 1986 4000" xmlns="http://www.w3.org/2000/svg"></svg>
+
+  <!-- header -->
+  <img class="abs logo" src="file:///home/user/123/ops/poster_menu/assets/logo_w_4x.png" alt="">
+  <div class="abs ask">오늘도 과일은?</div>
+  <div class="abs hl">FRUIT <span class="amp ol" data-t="&amp;">&amp;</span><br>DESSERT</div>
+  <div class="abs tag" id="tag">생과일 디저트 전문점</div>
+
+  <div id="items"></div>
+
+  <!-- footer -->
+  <div class="abs ft-t" id="ftT">단체주문 · 포장 문의</div>
+  <div class="abs ft-row" id="ftRow">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    <div class="pill"></div>
+  </div>
+</div>
+
+<script>
+/* Layout in "band coordinates": u = y + SL*x is constant along every diagonal edge. */
+const SL = 150/1600;               // edge slope (5.356deg)
+const X = 1600;
+const yAt = (u, x) => u - SL * x;  // screen y of the diagonal line u at column x
+
+// band edges (u values)
+const E = {e1: 1000, e2: 1680, e3: 2360, e4: 2990, e5: 3650};
+
+// ---- background bands ----
+const C = {o:'#FD5D01', od:'#E04E00', ol:'#FF7A2B', cr:'#FFF4E6', br:'#3A1705', y:'#FFD24A'};
+function band(u0, u1, fill){
+  return `<polygon points="-193,${yAt(u0,-193)} 1793,${yAt(u0,1793)} 1793,${yAt(u1,1793)} -193,${yAt(u1,-193)}" fill="${fill}"/>`;
+}
+function stripe(u, h, fill){ return band(u, u+h, fill); }
+let svg = '';
+svg += `<defs>
+  <pattern id="dotsO" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-5.356)"><circle cx="13" cy="13" r="4.2" fill="${C.o}"/></pattern>
+  <pattern id="dotsC" width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(-5.356)"><circle cx="13" cy="13" r="4.2" fill="${C.cr}"/></pattern>
+  <pattern id="hatch" width="34" height="34" patternUnits="userSpaceOnUse" patternTransform="rotate(-5.356)"><rect width="34" height="12" fill="#4a2010"/></pattern>
+  <radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${C.ol}"/><stop offset="1" stop-color="${C.ol}" stop-opacity="0"/></radialGradient>
+</defs>`;
+svg += `<rect x="-193" width="1986" height="4000" fill="${C.o}"/>`;
+// header glow + sun disc behind hero
+svg += `<circle cx="1130" cy="1150" r="470" fill="${C.ol}"/>`;
+svg += `<circle cx="1130" cy="1150" r="470" fill="none" stroke="${C.y}" stroke-width="6" stroke-dasharray="2 22" stroke-linecap="round"/>`;
+svg += band(E.e1, E.e2, C.br);
+svg += stripe(E.e1, 16, C.y);
+svg += band(E.e2, E.e3, C.cr);
+svg += band(E.e3, E.e4, C.o);
+svg += band(E.e4, E.e5, C.br);
+svg += stripe(E.e4, 16, C.y);
+svg += band(E.e5, 6000, C.o);
+svg += stripe(E.e5, 16, C.y);
+// halftone corners
+svg += `<polygon points="-193,${yAt(E.e2+40,-193)} 327,${yAt(E.e2+40,327)} -193,${yAt(E.e2+400,-193)}" fill="url(#dotsO)" opacity=".18"/>`;
+svg += `<polygon points="1793,${yAt(E.e3-40,1793)} 1273,${yAt(E.e3-40,1273)} 1793,${yAt(E.e3-400,1793)}" fill="url(#dotsO)" opacity=".18"/>`;
+document.getElementById('bg').innerHTML = svg;
+
+// ---- tag ----
+const tag = document.getElementById('tag');
+tag.style.top = yAt(E.e1 - 150, 100) + 'px';
+
+// ---- items ----
+// visible bbox fractions of each cut-out [x0,y0,x1,y1]
+const BB = {hwachae:[.099,.069,.877,.917], yangzhi:[.177,.022,.815,.986], mochi:[.042,.019,.972,.952],
+  sando:[.037,.109,.965,.868], cut9:[.027,.111,1,.856], cupfruit:[.027,.053,.97,.917], goguma:[.079,.175,.969,.854]};
+const SIZE = {hwachae:900, yangzhi:600, mochi:600, sando:620, cut9:640, cupfruit:600, goguma:650};
+const items = document.getElementById('items');
+function prod(name, cx, uTop, shadow){
+  const s = SIZE[name], b = BB[name];
+  const left = cx - s*(b[0]+b[2])/2;            // centre the visible food on cx
+  const vcx = cx;
+  const top = yAt(uTop, vcx) - b[1]*s;
+  const im = document.createElement('img');
+  im.className = 'prod ' + shadow; im.src = 'img/' + name + '.png';
+  im.style.cssText = `left:${left}px;top:${top}px;width:${s}px;height:${s}px`;
+  items.appendChild(im);
+  return {left, top, s, bottomU: top + b[3]*s + SL*vcx};
+}
+function lab(num, text, x, uTop, cls){
+  const d = document.createElement('div');
+  d.className = 'lab ' + cls;
+  d.innerHTML = `<span class="n ol" data-t="${num}">${num}</span><span class="t">${text}</span>`;
+  d.style.left = x + 'px'; d.style.top = yAt(uTop, x) + 'px';
+  items.appendChild(d);
+}
+
+// hero 01
+prod('hwachae', 1130, 760 + SL*1130, 'sh-b');
+const hl = document.createElement('div');
+hl.className = 'hero-lab';
+hl.innerHTML = `<div class="menu"><i></i>MENU</div><div class="n ol" data-t="01">01</div><div class="t">과일화채</div>`;
+hl.style.left = '100px'; hl.style.top = yAt(E.e1 + 130, 100) + 'px';
+items.appendChild(hl);
+
+const LX = 100, RX = 840, LC = 430, RC = 1170;
+// row 1 (cream)
+let r = E.e2 - 90;
+prod('yangzhi', LC, r, 'sh-c'); prod('mochi', RC, r, 'sh-c');
+let lu = r + 600;
+lab('02', '양쯔깐누', LX, lu, 'on-cream'); lab('03', '수제 모찌', RX, lu, 'on-cream');
+// row 2 (orange)
+r = E.e3 - 50;
+prod('sando', LC, r, 'sh-o'); prod('cut9', RC, r, 'sh-o');
+lu = r + 500;
+lab('04', '과일 산도', LX, lu, 'on-orange'); lab('05', '9구 커팅과일', RX, lu, 'on-orange');
+// row 3 (brown)
+r = E.e4 - 40;
+prod('cupfruit', LC, r, 'sh-b'); prod('goguma', RC, r, 'sh-b');
+lu = r + 545;
+lab('06', '컵과일', LX, lu, 'on-brown'); lab('07', '군고구마', RX, lu, 'on-brown');
+
+// footer
+document.getElementById('ftT').style.top = '3702px';
+document.getElementById('ftRow').style.top = '3800px';
+</script>
+</body>
+</html>
